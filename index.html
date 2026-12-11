@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Présentation de cartes mentales Markdown</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172438;--line:#344b67;--text:#f4f7fb;--muted:#b4c2d2;--blue:#65baff;--gold:#ffd477}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column}
+header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121d2d;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0}header p{font-size:12px;color:var(--muted);margin:2px 0 0}
+button,.filelabel,select{font:inherit;color:var(--text);background:#263b55;border:1px solid #49617d;border-radius:10px;padding:9px 12px}
+button:disabled{opacity:.35}.primary{background:#1268a8;border-color:#4299d5}.filelabel{display:inline-flex;align-items:center;cursor:pointer}input[type=file]{display:none}
+main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}
+.small{font-size:12px;color:var(--muted)}
+#presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#203752,#101b2b 72%);padding:clamp(16px,4vw,42px);display:flex;flex-direction:column}
+#progress{height:4px;background:#2b3c51;border-radius:10px;overflow:hidden;margin-bottom:16px;flex:none}#progressbar{height:100%;width:0;background:var(--blue);transition:width .35s}
+#crumb{color:var(--blue);font-size:clamp(12px,1.6vw,15px);margin-bottom:12px;min-height:1.5em}
+#slide{margin:auto 0;transition:opacity .28s ease,transform .28s ease;opacity:1;transform:translateY(0)}
+#slide.changing{opacity:0;transform:translateY(12px)}
+#topic{font-size:clamp(25px,4vw,44px);line-height:1.15;margin:0 0 18px;max-width:950px;overflow-wrap:anywhere}
+#body{font-size:clamp(16px,2vw,20px);line-height:1.65;color:#e2eaf3;max-width:950px}
+#body p{margin:8px 0}#body ul,#body ol{padding-left:1.35em;margin:8px 0}#body li{margin:5px 0}
+#children{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:24px;max-width:1000px}
+.child{border:1px solid #49627e;background:#172a40;border-radius:13px;padding:14px 16px;min-width:0;box-shadow:0 8px 22px #0002}
+.child .num{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.08em}
+.child h3{font-size:clamp(15px,1.8vw,19px);line-height:1.35;margin:4px 0 0;overflow-wrap:anywhere}
+#bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-top:auto;padding-top:18px}
+#empty{margin:auto;text-align:center;max-width:650px;color:var(--muted)}#empty h2{color:var(--text);font-size:25px}
+#status{font-size:12px;color:var(--muted);min-width:120px}
+#sourcebox{background:#142033;border:1px solid var(--line);border-radius:12px;padding:10px}
+summary{cursor:pointer;color:#dce8f5}textarea{width:100%;min-height:150px;margin-top:9px;background:#0b1422;color:#fff;border:1px solid #405875;border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,monospace}
+body.fullscreen header,body.fullscreen #sourcebox,body.fullscreen #hint{display:none}
+body.fullscreen main{width:100%;max-width:none;padding:12px}
+body.fullscreen #presentation{max-height:none;height:calc(100dvh - 95px);min-height:0}
+@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#children{grid-template-columns:1fr}#bottom{padding-top:12px}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<header><div><h1>Présentation de cartes mentales</h1><p>Lecture automatique de vos fichiers Markdown</p></div><button id="fullscreen">⛶ Plein écran</button></header>
+<main>
+<div class="toolbar">
+<label class="filelabel">Importer un fichier .md<input id="file" type="file" accept=".md,.markdown,.txt,text/plain"></label>
+<button id="pasteFocus">Coller du Markdown</button>
+<button id="load" class="primary">Afficher la carte collée</button>
+<span class="spacer"></span><button id="prev" disabled>← Précédent</button><button id="play" class="primary" disabled>▶ Lecture</button><button id="next" disabled>Suivant →</button>
+</div>
+<div class="toolbar">
+<label class="small">Durée par étape
+<select id="delay"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label>
+<span class="small">Déroulement : branche → sous-branche → chaque point séparément</span>
+<button id="overview">Début de la présentation</button><span id="status">Aucune carte chargée</span>
+</div>
+<section id="presentation">
+<div id="progress"><div id="progressbar"></div></div>
+<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présentera chaque idée comme dans le mode Présentation de XMind : un sujet à la fois, avec ses explications et ses sous-branches clairement espacées.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte. Les listes et paragraphes restent visibles dans la présentation.</p></div>
+<div id="slide" hidden>
+<div id="crumb"></div><h2 id="topic"></h2><div id="body"></div><div id="children"></div>
+</div>
+<div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
+</section>
+<div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
+<details id="sourcebox" open><summary>Coller ou modifier directement la carte en Markdown</summary>
+<div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la dans la zone ci-dessous, puis appuie sur « Afficher la carte collée ». Tu peux aussi importer un fichier .md.</div>
+<textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
+<div class="toolbar"><button id="pasteClipboard">Coller depuis le presse-papiers</button><button id="clearSource">Effacer le texte</button><span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long dans la zone de texte.</span></div>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let nodes=[],steps=[],current=0,timer=null,playing=false;
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parseMarkdown(md){
+ const lines=md.replace(/\r/g,'').split('\n'); const result=[]; let currentNode=null;
+ for(const line of lines){
+  const m=line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+  if(m){currentNode={id:result.length,level:m[1].length,title:m[2].trim(),lines:[],parent:null,children:[]};result.push(currentNode);}
+  else if(currentNode)currentNode.lines.push(line);
+  else if(line.trim()){currentNode={id:result.length,level:1,title:'Introduction',lines:[line],parent:null,children:[]};result.push(currentNode);}
+ }
+ if(!result.length)return [];
+ const stack=[];
+ result.forEach((n,i)=>{
+  while(stack.length && result[stack[stack.length-1]].level>=n.level)stack.pop();
+  n.parent=stack.length?stack[stack.length-1]:null;
+  if(n.parent!==null)result[n.parent].children.push(i);
+  stack.push(i);
+ });
+ return result;
+}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');}
+function renderBody(lines){
+ let html='',list=null;
+ const close=()=>{if(list){html+=`</${list}>`;list=null;}};
+ for(const raw of lines){
+  const s=raw.trim();if(!s){close();continue;}
+  let m=s.match(/^[-*+]\s+(.+)$/);
+  if(m){if(list!=='ul'){close();html+='<ul>';list='ul';}html+='<li>'+inline(m[1])+'</li>';continue;}
+  m=s.match(/^\d+[.)]\s+(.+)$/);
+  if(m){if(list!=='ol'){close();html+='<ol>';list='ol';}html+='<li>'+inline(m[1])+'</li>';continue;}
+  close();if(/^>\s?/.test(s))html+='<p>“'+inline(s.replace(/^>\s?/,''))+'”</p>';
+  else if(/^---+$/.test(s)){}else html+='<p>'+inline(s)+'</p>';
+ }
+ close();return html||'<p style="color:#aebdd0">Aucune explication supplémentaire pour cette idée.</p>';
+}
+function splitContent(lines){
+ const items=[]; let paragraph=[];
+ const flush=()=>{if(paragraph.length){items.push({type:'paragraph',text:paragraph.join(' ')});paragraph=[];}};
+ for(const raw of lines){
+  const s=raw.trim();
+  if(!s){flush();continue;}
+  let m=s.match(/^[-*+]\s+(.+)$/);
+  if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
+  m=s.match(/^\d+[.)]\s+(.+)$/);
+  if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
+  if(/^---+$/.test(s)){flush();continue;}
+  if(/^>\s?/.test(s)){flush();items.push({type:'paragraph',text:s.replace(/^>\s?/, '')});continue;}
+  paragraph.push(s);
+ }
+ flush(); return items;
+}
+function buildSteps(){
+ steps=[];
+ // Parcours en profondeur : le contenu d'un sujet, puis ses sous-sujets dans l'ordre.
+ function visit(index){
+  const n=nodes[index];
+  steps.push({node:index,type:'heading',text:n.title});
+  splitContent(n.lines).forEach(item=>steps.push({node:index,...item}));
+  n.children.forEach(visit);
+ }
+ const roots=nodes.map((n,i)=>n.parent===null?i:null).filter(i=>i!==null);
+ roots.forEach(visit);
+}
+function pathFor(i){let a=[],p=i;while(p!==null){a.unshift(nodes[p].title);p=nodes[p].parent;}return a;}
+function draw(){
+ if(!steps.length)return;
+ const item=steps[current],n=nodes[item.node];
+ $('empty').hidden=true;$('slide').hidden=false;
+ $('slide').classList.add('changing');
+ setTimeout(()=>{
+  const path=pathFor(item.node);
+  $('crumb').textContent=path.slice(0,-1).join('  ›  ') || 'SUJET CENTRAL';
+  $('topic').textContent=item.type==='heading'?n.title:n.title;
+  if(item.type==='heading'){
+   $('body').innerHTML='<div class="small" style="font-size:14px;color:#8fcfff;letter-spacing:.08em">DÉBUT DE LA BRANCHE</div>';
+  } else if(item.type==='bullet'){
+   $('body').innerHTML='<div style="border-left:4px solid var(--gold);padding:12px 18px;background:#1a2b40;border-radius:0 12px 12px 0;font-size:clamp(19px,2.7vw,27px)">'+inline(item.text)+'</div>';
+  } else {
+   $('body').innerHTML='<div style="font-size:clamp(18px,2.4vw,24px)">'+inline(item.text)+'</div>';
+  }
+  $('children').innerHTML='';
+  $('step').textContent=`${current+1} / ${steps.length}`;
+  $('progressbar').style.width=((current+1)/steps.length*100)+'%';
+  $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
+  $('slide').classList.remove('changing');
+ },140);
+}
+function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
+function next(){if(current>=steps.length-1){stop();return;}show(current+1);}
+function stop(){if(timer)clearInterval(timer);timer=null;playing=false;$('play').textContent='▶ Lecture';}
+function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
+function next(){if(current>=steps.length-1){stop();return;}show(current+1);}
+function start(){if(!steps.length)return;if(current===steps.length-1)show(0);playing=true;$('play').textContent='Ⅱ Pause';timer=setInterval(next,Number($('delay').value)*1000);}
+function load(){
+ stop();nodes=parseMarkdown($('source').value);
+ if(!nodes.length){$('status').textContent='Aucun titre Markdown détecté';return;}
+ buildSteps();current=0;$('status').textContent=nodes.length+' sujets · '+steps.length+' étapes';
+ $('play').disabled=false;$('next').disabled=false;draw();
+}
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('source').value=await f.text();load();}});
+$('load').onclick=load;
+$('pasteFocus').onclick=()=>{$('sourcebox').open=true;$('source').focus();$('source').scrollIntoView({behavior:'smooth',block:'center'});};
+$('clearSource').onclick=()=>{$('source').value='';$('source').focus();$('pasteStatus').textContent='Zone de texte effacée.';};
+$('pasteClipboard').onclick=async()=>{
+ try{
+  const text=await navigator.clipboard.readText();
+  if(!text){$('pasteStatus').textContent='Le presse-papiers est vide.';return;}
+  $('source').value=text;$('pasteStatus').textContent='Texte collé. Appuie sur « Afficher la carte collée ».';
+ }catch(e){
+  $('pasteStatus').textContent='Accès au presse-papiers refusé par le navigateur. Fais un appui long dans la zone de texte puis choisis « Coller ».';
+  $('source').focus();
+ }
+};
+$('play').onclick=()=>playing?stop():start();
+$('next').onclick=()=>{stop();next();};
+$('prev').onclick=()=>{stop();show(current-1);};
+$('overview').onclick=()=>{stop();show(0);};
+$('delay').onchange=()=>{if(playing){stop();start();}};
+
+$('fullscreen').onclick=async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
+ catch(e){$('hint').textContent='Si le plein écran ne fonctionne pas sur ton téléphone, utilise le menu Chrome pour masquer les barres du navigateur.';}
+};
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Quitter le plein écran':'⛶ Plein écran';});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script></body></html>
