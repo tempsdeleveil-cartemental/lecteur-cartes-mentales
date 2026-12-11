@@ -1,0 +1,12 @@
+CORRECTIF D'INSTALLATION PWA
+Cette archive remplace les fichiers précédents et ajoute les icônes exigées par Chrome.
+
+Dans GitHub > dépôt lecteur-cartes-mentales :
+1. Ouvrir Add file > Upload files.
+2. Remplacer index.html, manifest.webmanifest et service-worker.js par ceux de cette archive.
+3. Ajouter le dossier icons contenant icon-192.png et icon-512.png.
+4. Commit changes.
+Les cinq éléments doivent se trouver à la racine du dépôt (le dossier icons contient les deux PNG).
+
+Après publication, ouvrir l'adresse du site dans Chrome, actualiser la page, puis menu ⋮ > Installer l'application.
+Si Chrome garde l'ancienne version, fermer l'onglet, attendre quelques minutes et recharger le site.
