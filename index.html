@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#101722">
-<link rel="manifest" href="./manifest.webmanifest">
- <link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Présentation de cartes mentales Markdown</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#172438;--line:#344b67;--text:#f4f7fb;--muted:#b4c2d2;--blue:#65baff;--gold:#ffd477}
@@ -41,6 +38,18 @@ body.fullscreen header,body.fullscreen #sourcebox,body.fullscreen #hint{display:
 body.fullscreen main{width:100%;max-width:none;padding:12px}
 body.fullscreen #presentation{max-height:none;height:calc(100dvh - 95px);min-height:0}
 @media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#children{grid-template-columns:1fr}#bottom{padding-top:12px}.toolbar button{flex:1}}
+
+#library{background:#142033;border:1px solid var(--line);border-radius:12px;padding:12px}
+.library-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.library-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#playlistSelect{min-width:150px;max-width:100%}
+#savedCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
+.saved-card{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b2d43;border:1px solid #405875;border-radius:10px;padding:9px;min-width:0}
+.saved-card-name{overflow-wrap:anywhere;font-size:13px;flex:1}
+.saved-card-actions{display:flex;gap:5px;flex-wrap:wrap}
+.saved-card-actions button{font-size:12px;padding:6px 8px}
+#libraryStatus{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -67,6 +76,23 @@ body.fullscreen #presentation{max-height:none;height:calc(100dvh - 95px);min-hei
 <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
 </section>
 <div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
+
+<section id="library">
+  <div class="library-head">
+    <div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div>
+    <button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button>
+  </div>
+  <div class="library-controls">
+    <label class="small">Playlist
+      <select id="playlistSelect"></select>
+    </label>
+    <button id="createPlaylist">＋ Nouvelle playlist</button>
+    <button id="renamePlaylist">Renommer la playlist</button>
+  </div>
+  <div id="savedCards"></div>
+  <div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
+</section>
+
 <details id="sourcebox" open><summary>Coller ou modifier directement la carte en Markdown</summary>
 <div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la dans la zone ci-dessous, puis appuie sur « Afficher la carte collée ». Tu peux aussi importer un fichier .md.</div>
 <textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
@@ -172,8 +198,90 @@ function load(){
  stop();nodes=parseMarkdown($('source').value);
  if(!nodes.length){$('status').textContent='Aucun titre Markdown détecté';return;}
  buildSteps();current=0;$('status').textContent=nodes.length+' sujets · '+steps.length+' étapes';
- $('play').disabled=false;$('next').disabled=false;draw();
+ $('play').disabled=false;$('next').disabled=false;$('saveCard').disabled=false;draw();
 }
+
+// Bibliothèque locale : les cartes restent enregistrées sur cet appareil et dans ce navigateur.
+const LIB_KEY='lecteur_cartes_mentales_bibliotheque_v1';
+let library={playlists:[{id:'default',name:'Ma première playlist',cards:[]}],activePlaylist:'default'};
+function readLibrary(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(LIB_KEY)||'null');
+  if(saved && Array.isArray(saved.playlists) && saved.playlists.length){
+   library=saved;
+   if(!library.playlists.some(p=>p.id===library.activePlaylist))library.activePlaylist=library.playlists[0].id;
+  }
+ }catch(e){}
+}
+function writeLibrary(){localStorage.setItem(LIB_KEY,JSON.stringify(library));}
+function activeList(){return library.playlists.find(p=>p.id===library.activePlaylist)||library.playlists[0];}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cardTitle(md){
+ const m=md.match(/^#\s+(.+)$/m);
+ return m?m[1].trim():'Carte mentale sans titre';
+}
+function renderLibrary(){
+ const select=$('playlistSelect');
+ select.innerHTML=library.playlists.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join('');
+ select.value=library.activePlaylist;
+ const cards=activeList().cards||[];
+ $('savedCards').innerHTML=cards.length?cards.map(c=>`
+  <div class="saved-card">
+   <div class="saved-card-name">${safeText(c.name)}</div>
+   <div class="saved-card-actions">
+    <button data-open="${safeText(c.id)}">Ouvrir</button>
+    <button data-rename="${safeText(c.id)}">Renommer</button>
+   </div>
+  </div>`).join(''):'<div class="small">Cette playlist ne contient pas encore de carte.</div>';
+ $('savedCards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSavedCard(b.dataset.open));
+ $('savedCards').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>renameSavedCard(b.dataset.rename));
+}
+function saveCurrentCard(){
+ const md=$('source').value.trim();
+ if(!md || !nodes.length){$('libraryStatus').textContent='Charge d’abord une carte Markdown.';return;}
+ const suggested=cardTitle(md);
+ const name=prompt('Nom de cette carte :',suggested);
+ if(name===null)return;
+ if(!name.trim()){alert('Le nom de la carte ne peut pas être vide.');return;}
+ const card={id:'card_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:name.trim(),markdown:md,savedAt:new Date().toISOString()};
+ activeList().cards.push(card);writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Carte enregistrée dans « '+activeList().name+' ».';
+}
+function openSavedCard(id){
+ const card=activeList().cards.find(c=>c.id===id);if(!card)return;
+ $('source').value=card.markdown;$('sourcebox').open=true;load();
+ $('libraryStatus').textContent='Carte ouverte : '+card.name;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renameSavedCard(id){
+ const card=activeList().cards.find(c=>c.id===id);if(!card)return;
+ const name=prompt('Nouveau nom de la carte :',card.name);
+ if(name===null)return;
+ if(!name.trim()){alert('Le nom de la carte ne peut pas être vide.');return;}
+ card.name=name.trim();writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Nom de la carte modifié.';
+}
+function createPlaylist(){
+ const name=prompt('Nom de la nouvelle playlist :');
+ if(name===null)return;
+ if(!name.trim()){alert('Le nom de la playlist ne peut pas être vide.');return;}
+ const p={id:'playlist_'+Date.now(),name:name.trim(),cards:[]};
+ library.playlists.push(p);library.activePlaylist=p.id;writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Playlist créée : '+p.name;
+}
+function renameActivePlaylist(){
+ const p=activeList();const name=prompt('Nouveau nom de la playlist :',p.name);
+ if(name===null)return;
+ if(!name.trim()){alert('Le nom de la playlist ne peut pas être vide.');return;}
+ p.name=name.trim();writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Playlist renommée.';
+}
+$('saveCard').onclick=saveCurrentCard;
+$('createPlaylist').onclick=createPlaylist;
+$('renamePlaylist').onclick=renameActivePlaylist;
+$('playlistSelect').onchange=e=>{library.activePlaylist=e.target.value;writeLibrary();renderLibrary();};
+readLibrary();renderLibrary();
+
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('source').value=await f.text();load();}});
 $('load').onclick=load;
 $('pasteFocus').onclick=()=>{$('sourcebox').open=true;$('source').focus();$('source').scrollIntoView({behavior:'smooth',block:'center'});};
@@ -200,8 +308,4 @@ $('fullscreen').onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Quitter le plein écran':'⛶ Plein écran';});
 </script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-}
-</script></body></html>
+</body></html>
