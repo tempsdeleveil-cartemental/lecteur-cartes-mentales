@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>Lecteur de cartes mentales — Présentation</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#080808;--line:#292929;--text:#fff;--muted:#858585;--blue:#fff;--gold:#fff}
+:root{color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -15,38 +15,33 @@ h1{font-size:17px;margin:0}header p{font-size:12px;color:#999;margin:2px 0 0}
 button,.filelabel,select{font:inherit;color:#fff;background:#171717;border:1px solid #444;border-radius:8px;padding:9px 12px}
 button:active,.filelabel:active{background:#333}button:disabled{opacity:.35}.primary{background:#303030;border-color:#777}.filelabel{display:inline-flex;align-items:center;cursor:pointer}input[type=file]{display:none}
 main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;background:#000}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}
-.small{font-size:12px;color:#999}
-#presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);border:0;border-radius:0;overflow:hidden;background:#000;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column}
-#progress{height:2px;background:#292929;border-radius:0;overflow:hidden;margin-bottom:16px;flex:none}#progressbar{height:100%;width:0;background:#fff;transition:width .25s}
-#crumb{color:rgba(255,255,255,.30);font-size:clamp(10px,1.25vw,13px);font-weight:500;margin-bottom:10px;min-height:1.5em;line-height:1.35;transition:opacity .35s ease;opacity:.48}
-#slide{margin:auto 0;transition:opacity .42s ease,transform .42s cubic-bezier(.2,.75,.25,1);opacity:1;transform:translateY(0) scale(1);position:relative;z-index:1;pointer-events:none;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto}
-#slide.changing{opacity:0;transform:translateY(18px) scale(.975)}
-#topic,#body{opacity:1;transform:translateY(0);animation:content-arrive .55s cubic-bezier(.2,.75,.25,1) both}
-#body{animation-delay:.08s}
-@keyframes content-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-#topic{font-size:clamp(36px,6vw,76px);line-height:1.06;margin:0 auto 18px;max-width:1200px;width:100%;overflow-wrap:anywhere;word-break:normal;hyphens:auto;font-weight:850;color:#fff;text-align:center;flex:none}
-#topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:700;margin:0 auto 14px;color:#e7e7e7}
-#body{font-size:clamp(21px,3vw,36px);line-height:1.22;color:#fff;max-width:1100px;width:100%;font-weight:600;text-align:center;margin:0 auto;overflow-wrap:anywhere;word-break:normal;hyphens:auto;flex:none}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}.small{font-size:12px;color:#999}
+#presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);overflow:hidden;background:#000;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column}
+#progress{height:2px;background:#292929;overflow:hidden;margin-bottom:16px;flex:none}#progressbar{height:100%;width:0;background:#fff;transition:width .25s}
+#slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;transition:opacity .35s,transform .35s}
+#slide.changing{opacity:0;transform:translateY(12px)}
+#crumb{color:rgba(255,255,255,.42);font-size:clamp(10px,1.25vw,13px);font-weight:500;margin-bottom:clamp(14px,3vh,28px);line-height:1.35}
+#topic{font-size:clamp(36px,6vw,76px);line-height:1.08;margin:0 auto 22px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:850;color:#fff;text-align:center;flex:none}
+#topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px;color:#fff}
+#history{width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}
+.history-item{color:rgba(255,255,255,.30);font-size:clamp(18px,2.8vw,30px);font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere;transition:color .3s}
+.history-item.active{color:#fff}
+.history-item .arrow{display:inline-block;margin-right:clamp(12px,2vw,22px);color:#fff}
+.history-item.active .arrow{color:#fff}
+#body{font-size:clamp(21px,3vw,36px);line-height:1.25;color:#fff;max-width:1100px;width:100%;font-weight:650;text-align:left;margin:0 auto;overflow-wrap:anywhere;flex:none}
 #body p{margin:8px 0}#body ul,#body ol{padding-left:1.35em;margin:8px auto;text-align:left;width:fit-content;max-width:100%}#body li{margin:10px 0}#body strong{font-weight:800}
-#body .bullet-card{border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;font-size:inherit!important;line-height:inherit}
-#children{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px;max-width:1000px}
-.child{border:0;background:transparent;border-radius:0;padding:0;min-width:0;box-shadow:none}
-.child .num{font-size:11px;color:#aaa;font-weight:700;letter-spacing:.08em}.child h3{font-size:clamp(17px,2vw,23px);line-height:1.4;margin:4px 0 0;overflow-wrap:anywhere}
 #bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#777;font-size:12px;margin-top:auto;padding-top:18px}
 #empty{margin:auto;text-align:center;max-width:650px;color:#999}#empty h2{color:#fff;font-size:25px}
 #status{font-size:12px;color:#999;min-width:120px}
 #sourcebox{background:#080808;border:1px solid #333;border-radius:10px;padding:10px}
 summary{cursor:pointer;color:#ddd}textarea{width:100%;min-height:150px;margin-top:9px;background:#080808;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,monospace}
-#hint{padding:0 4px}
-#library{background:#080808;border:1px solid #333;border-radius:10px;padding:12px}
+#hint{padding:0 4px}#library{background:#080808;border:1px solid #333;border-radius:10px;padding:12px}
 .library-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .library-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 #playlistSelect{min-width:150px;max-width:100%}
 #savedCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
 .saved-card{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111;border:1px solid #333;border-radius:8px;padding:9px;min-width:0}
 .saved-card-name{overflow-wrap:anywhere;font-size:13px;flex:1}.saved-card-actions{display:flex;gap:5px;flex-wrap:wrap}.saved-card-actions button{font-size:12px;padding:6px 8px}#libraryStatus{margin-top:8px}
-/* Navigation tactile : zones transparentes sur les deux moitiés de la diapositive. */
 #touch-prev,#touch-next{display:none}
 body.fullscreen{overflow:hidden;background:#000}
 body.fullscreen header,body.fullscreen main>.toolbar,body.fullscreen #library,body.fullscreen #sourcebox,body.fullscreen #hint{display:none!important}
@@ -54,15 +49,12 @@ body.fullscreen main{display:block;width:100%;max-width:none;height:100dvh;margi
 body.fullscreen #presentation{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-height:none;margin:0;padding:clamp(24px,6vw,90px);z-index:9999;background:#000}
 body.fullscreen #progress{margin-bottom:clamp(12px,2.5vh,26px)}
 body.fullscreen #crumb{margin-bottom:clamp(6px,1.5vh,14px);opacity:.30}
-body.fullscreen #bottom{font-size:12px}
-body.fullscreen #bottom{padding-top:12px}
-body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:absolute;top:8%;bottom:8%;width:34%;z-index:5;border:0;background:transparent;border-radius:0;padding:0;touch-action:manipulation;outline:none}
-body.fullscreen #touch-prev{left:0}
-body.fullscreen #touch-next{right:0}
-body.fullscreen #touch-prev:active,body.fullscreen #touch-next:active{background:rgba(255,255,255,.035)}
+body.fullscreen #bottom{font-size:12px;padding-top:12px}
+body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:absolute;top:8%;bottom:8%;width:34%;z-index:5;border:0;background:transparent;border-radius:0;padding:0;touch-action:manipulation}
+body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}
 body.fullscreen #slide{pointer-events:none}
 @media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen #body{font-size:clamp(19px,4vh,30px)}}
-@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#children{grid-template-columns:1fr}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(32px,8vw,52px)}#topic.secondary{font-size:clamp(23px,5.5vw,34px)}#body{font-size:clamp(20px,4.8vw,30px)}}
+@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(32px,8vw,52px)}#topic.secondary{font-size:clamp(23px,5.5vw,34px)}#body{font-size:clamp(20px,4.8vw,30px)}}
 </style>
 </head>
 <body>
@@ -70,323 +62,175 @@ body.fullscreen #slide{pointer-events:none}
 <main>
 <div class="toolbar">
 <label class="filelabel">Importer un fichier .md<input id="file" type="file" accept=".md,.markdown,.txt,text/plain"></label>
-<button id="pasteFocus">Coller du Markdown</button>
-<button id="load" class="primary">Afficher la carte collée</button>
+<button id="pasteFocus">Coller du Markdown</button><button id="load" class="primary">Afficher la carte collée</button>
 <span class="spacer"></span><button id="prev" disabled>← Précédent</button><button id="play" class="primary" disabled>▶ Lecture</button><button id="next" disabled>Suivant →</button>
 </div>
 <div class="toolbar">
-<label class="small">Durée par étape
-<select id="delay"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label>
+<label class="small">Durée par étape <select id="delay"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label>
 <span class="small">Déroulement : branche → sous-branche → chaque point séparément</span>
 <button id="overview">Début de la présentation</button><span id="status">Aucune carte chargée</span>
 </div>
 <section id="presentation">
-<button id="touch-prev" type="button" aria-label="Étape précédente"></button>
-<button id="touch-next" type="button" aria-label="Étape suivante"></button>
+<button id="touch-prev" type="button" aria-label="Étape précédente"></button><button id="touch-next" type="button" aria-label="Étape suivante"></button>
 <div id="progress"><div id="progressbar"></div></div>
-<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présentera chaque idée comme dans le mode Présentation de XMind : un sujet à la fois, avec ses explications et ses sous-branches clairement espacées.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte. Les listes et paragraphes restent visibles dans la présentation.</p></div>
-<div id="slide" hidden>
-<div id="crumb"></div><h2 id="topic"></h2><div id="body"></div><div id="children"></div>
-</div>
+<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présente les idées progressivement, en conservant le contexte et les points déjà parcourus.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
+<div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><div id="history"></div></div>
 <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
 </section>
 <div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
-
 <section id="library">
-  <div class="library-head">
-    <div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div>
-    <button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button>
-  </div>
-  <div class="library-controls">
-    <label class="small">Playlist
-      <select id="playlistSelect"></select>
-    </label>
-    <button id="createPlaylist">＋ Nouvelle playlist</button>
-    <button id="renamePlaylist">Renommer la playlist</button>
-    <button id="exportLibrary">Exporter la sauvegarde</button>
-    <label class="filelabel">Restaurer une sauvegarde<input id="importLibrary" type="file" accept=".json,application/json"></label>
-  </div>
-  <div id="savedCards"></div>
-  <div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
+<div class="library-head"><div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div><button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button></div>
+<div class="library-controls">
+<label class="small">Playlist <select id="playlistSelect"></select></label>
+<button id="createPlaylist">＋ Nouvelle playlist</button><button id="renamePlaylist">Renommer la playlist</button>
+<button id="exportLibrary">Exporter la sauvegarde</button>
+<label class="filelabel">Restaurer une sauvegarde<input id="importLibrary" type="file" accept=".json,application/json"></label>
+</div><div id="savedCards"></div><div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
 </section>
-
 <details id="sourcebox" open><summary>Coller ou modifier directement la carte en Markdown</summary>
-<div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la dans la zone ci-dessous, puis appuie sur « Afficher la carte collée ». Tu peux aussi importer un fichier .md.</div>
+<div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la ci-dessous, puis appuie sur « Afficher la carte collée ».</div>
 <textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
-<div class="toolbar"><button id="pasteClipboard">Coller depuis le presse-papiers</button><button id="clearSource">Effacer le texte</button><span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long dans la zone de texte.</span></div>
+<div class="toolbar"><button id="pasteClipboard">Coller depuis le presse-papiers</button><button id="clearSource">Effacer le texte</button><span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long.</span></div>
 </details>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 let nodes=[],steps=[],current=0,timer=null,playing=false;
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function parseMarkdown(md){
- const lines=md.replace(/\r/g,'').split('\n'); const result=[]; let currentNode=null;
+ const lines=md.replace(/\r/g,'').split('\n'),result=[];let currentNode=null;
  for(const line of lines){
   const m=line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
   if(m){currentNode={id:result.length,level:m[1].length,title:m[2].trim(),lines:[],parent:null,children:[]};result.push(currentNode);}
   else if(currentNode)currentNode.lines.push(line);
   else if(line.trim()){currentNode={id:result.length,level:1,title:'Introduction',lines:[line],parent:null,children:[]};result.push(currentNode);}
  }
- if(!result.length)return [];
  const stack=[];
- result.forEach((n,i)=>{
-  while(stack.length && result[stack[stack.length-1]].level>=n.level)stack.pop();
-  n.parent=stack.length?stack[stack.length-1]:null;
-  if(n.parent!==null)result[n.parent].children.push(i);
-  stack.push(i);
- });
+ result.forEach((n,i)=>{while(stack.length&&result[stack[stack.length-1]].level>=n.level)stack.pop();n.parent=stack.length?stack[stack.length-1]:null;if(n.parent!==null)result[n.parent].children.push(i);stack.push(i);});
  return result;
 }
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');}
-function renderBody(lines){
- let html='',list=null;
- const close=()=>{if(list){html+=`</${list}>`;list=null;}};
- for(const raw of lines){
-  const s=raw.trim();if(!s){close();continue;}
-  let m=s.match(/^[-*+]\s+(.+)$/);
-  if(m){if(list!=='ul'){close();html+='<ul>';list='ul';}html+='<li>'+inline(m[1])+'</li>';continue;}
-  m=s.match(/^\d+[.)]\s+(.+)$/);
-  if(m){if(list!=='ol'){close();html+='<ol>';list='ol';}html+='<li>'+inline(m[1])+'</li>';continue;}
-  close();if(/^>\s?/.test(s))html+='<p>“'+inline(s.replace(/^>\s?/,''))+'”</p>';
-  else if(/^---+$/.test(s)){}else html+='<p>'+inline(s)+'</p>';
- }
- close();return html||'<p style="color:#aebdd0">Aucune explication supplémentaire pour cette idée.</p>';
-}
 function splitContent(lines){
- const items=[]; let paragraph=[];
+ const items=[];let paragraph=[];
  const flush=()=>{if(paragraph.length){items.push({type:'paragraph',text:paragraph.join(' ')});paragraph=[];}};
- for(const raw of lines){
-  const s=raw.trim();
-  if(!s){flush();continue;}
-  let m=s.match(/^[-*+]\s+(.+)$/);
-  if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
-  m=s.match(/^\d+[.)]\s+(.+)$/);
-  if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
+ for(const raw of lines){const s=raw.trim();if(!s){flush();continue;}
+  let m=s.match(/^[-*+]\s+(.+)$/);if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
+  m=s.match(/^\d+[.)]\s+(.+)$/);if(m){flush();items.push({type:'bullet',text:m[1]});continue;}
   if(/^---+$/.test(s)){flush();continue;}
   if(/^>\s?/.test(s)){flush();items.push({type:'paragraph',text:s.replace(/^>\s?/, '')});continue;}
   paragraph.push(s);
  }
- flush(); return items;
+ flush();return items;
 }
 function buildSteps(){
  steps=[];
- // Parcours en profondeur : le contenu d'un sujet, puis ses sous-sujets dans l'ordre.
  function visit(index){
-  const n=nodes[index];
-  steps.push({node:index,type:'heading',text:n.title});
-  splitContent(n.lines).forEach(item=>steps.push({node:index,...item}));
+  const n=nodes[index],content=splitContent(n.lines);
+  steps.push({node:index,type:'heading',text:n.title,contentIndex:-1});
+  content.forEach((item,i)=>steps.push({node:index,...item,contentIndex:i}));
   n.children.forEach(visit);
  }
- const roots=nodes.map((n,i)=>n.parent===null?i:null).filter(i=>i!==null);
- roots.forEach(visit);
+ nodes.forEach((n,i)=>{if(n.parent===null)visit(i);});
 }
-function pathFor(i){let a=[],p=i;while(p!==null){a.unshift(nodes[p].title);p=nodes[p].parent;}return a;}
-function fitPresentationText(){
- const presentation=$('presentation'), slide=$('slide'), topic=$('topic'), body=$('body');
- if(!presentation || slide.hidden || !topic || !body)return;
- const style=getComputedStyle(presentation);
- const padTop=parseFloat(style.paddingTop)||0, padBottom=parseFloat(style.paddingBottom)||0;
- const progress=$('progress'), crumb=$('crumb'), bottom=$('bottom');
- const reserved=(progress?.offsetHeight||0)+(crumb?.offsetHeight||0)+(bottom?.offsetHeight||0)+76;
- const available=Math.max(130,presentation.clientHeight-padTop-padBottom-reserved);
- const isSecondary=topic.classList.contains('secondary');
- const mobile=window.innerWidth<700;
- let titleSize=isSecondary?(mobile?34:44):(mobile?52:76);
- let bodySize=mobile?30:36;
- const minTitle=isSecondary?20:25, minBody=16;
- topic.style.fontSize=titleSize+'px';
- body.style.fontSize=bodySize+'px';
- const total=()=>topic.scrollHeight+body.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0);
- let guard=0;
- while(total()>available && guard++<180){
-   if(bodySize>minBody){bodySize-=1;body.style.fontSize=bodySize+'px';}
-   if(total()>available && titleSize>minTitle){titleSize-=1;topic.style.fontSize=titleSize+'px';}
-   if(bodySize<=minBody && titleSize<=minTitle)break;
- }
-}
-
+function pathFor(i){const a=[];while(i!==null){a.unshift(nodes[i].title);i=nodes[i].parent;}return a;}
 function draw(){
  if(!steps.length)return;
- const item=steps[current],n=nodes[item.node];
- $('empty').hidden=true;$('slide').hidden=false;
- $('slide').classList.add('changing');
+ const item=steps[current],node=nodes[item.node];
+ $('empty').hidden=true;$('slide').hidden=false;$('slide').classList.add('changing');
  setTimeout(()=>{
-  const path=pathFor(item.node);
-  $('crumb').textContent=path.slice(0,-1).join('  ›  ') || 'SUJET CENTRAL';
-  $('topic').textContent=item.type==='heading'?n.title:n.title;
-  $('topic').classList.toggle('secondary',item.type!=='heading');
+  const ancestors=pathFor(item.node);
+  $('crumb').textContent=ancestors.slice(0,-1).join('  ›  ')||'SUJET CENTRAL';
+  $('topic').textContent=node.title;
+  $('topic').classList.toggle('secondary',node.level>1);
+  const history=$('history');
   if(item.type==='heading'){
-   $('body').innerHTML='<div class="small" style="font-size:14px;color:#8fcfff;letter-spacing:.08em">DÉBUT DE LA BRANCHE</div>';
-  } else if(item.type==='bullet'){
-   $('body').innerHTML='<div class="bullet-card">'+inline(item.text)+'</div>';
-  } else {
-   $('body').innerHTML='<div class="bullet-card">'+inline(item.text)+'</div>';
+   history.innerHTML='<div class="history-item active"><span class="arrow">▶</span>'+inline(node.title)+'</div>';
+  }else{
+   const content=splitContent(node.lines);
+   history.innerHTML=content.slice(0,item.contentIndex+1).map((entry,i)=>{
+    const active=i===item.contentIndex;
+    return '<div class="history-item '+(active?'active':'')+'"><span class="arrow">'+(active?'▶':'')+'</span>'+inline(entry.text)+'</div>';
+   }).join('');
   }
-  $('children').innerHTML='';
-  $('step').textContent=`${current+1} / ${steps.length}`;
+  $('step').textContent=(current+1)+' / '+steps.length;
   $('progressbar').style.width=((current+1)/steps.length*100)+'%';
   $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
   $('slide').classList.remove('changing');
-  requestAnimationFrame(()=>requestAnimationFrame(fitPresentationText));
- },140);
+  fitPresentationText();
+ },120);
+}
+function fitPresentationText(){
+ const presentation=$('presentation'),topic=$('topic'),history=$('history');
+ if(!presentation||$('slide').hidden)return;
+ const full=document.fullscreenElement;
+ const available=presentation.clientHeight-(full?180:150);
+ let title=window.innerWidth<700?52:76,body=window.innerWidth<700?30:36;
+ topic.style.fontSize=title+'px';
+ const items=[...history.children];
+ items.forEach(el=>el.style.fontSize=body+'px');
+ const total=()=>topic.scrollHeight+history.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0);
+ let guard=0;
+ while(total()>available&&guard++<120){
+  if(body>17){body--;items.forEach(el=>el.style.fontSize=body+'px');}
+  if(total()>available&&title>25){title--;topic.style.fontSize=title+'px';}
+  if(body<=17&&title<=25)break;
+ }
 }
 function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
 function next(){if(current>=steps.length-1){stop();return;}show(current+1);}
 function stop(){if(timer)clearInterval(timer);timer=null;playing=false;$('play').textContent='▶ Lecture';}
-function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
-function next(){if(current>=steps.length-1){stop();return;}show(current+1);}
-function start(){if(!steps.length)return;if(current===steps.length-1)show(0);playing=true;$('play').textContent='Ⅱ Pause';timer=setInterval(next,Number($('delay').value)*1000);}
+function start(){if(!steps.length)return;if(current===steps.length-1)show(0);stop();playing=true;$('play').textContent='Ⅱ Pause';timer=setInterval(next,Number($('delay').value)*1000);}
 function load(){
  stop();nodes=parseMarkdown($('source').value);
  if(!nodes.length){$('status').textContent='Aucun titre Markdown détecté';return;}
  buildSteps();current=0;$('status').textContent=nodes.length+' sujets · '+steps.length+' étapes';
  $('play').disabled=false;$('next').disabled=false;$('saveCard').disabled=false;draw();
 }
-
-// Bibliothèque locale : les cartes restent enregistrées sur cet appareil et dans ce navigateur.
+// Bibliothèque locale : clé et structure conservées pour retrouver les cartes déjà enregistrées.
 const LIB_KEY='lecteur_cartes_mentales_bibliotheque_v1';
 let library={playlists:[{id:'default',name:'Ma première playlist',cards:[]}],activePlaylist:'default'};
-function readLibrary(){
- try{
-  const saved=JSON.parse(localStorage.getItem(LIB_KEY)||'null');
-  if(saved && Array.isArray(saved.playlists) && saved.playlists.length){
-   library=saved;
-   if(!library.playlists.some(p=>p.id===library.activePlaylist))library.activePlaylist=library.playlists[0].id;
-  }
- }catch(e){}
-}
+function readLibrary(){try{const saved=JSON.parse(localStorage.getItem(LIB_KEY)||'null');if(saved&&Array.isArray(saved.playlists)&&saved.playlists.length){library=saved;if(!library.playlists.some(p=>p.id===library.activePlaylist))library.activePlaylist=library.playlists[0].id;}}catch(e){}}
 function writeLibrary(){localStorage.setItem(LIB_KEY,JSON.stringify(library));}
 function activeList(){return library.playlists.find(p=>p.id===library.activePlaylist)||library.playlists[0];}
 function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function cardTitle(md){
- const m=md.match(/^#\s+(.+)$/m);
- return m?m[1].trim():'Carte mentale sans titre';
-}
+function cardTitle(md){const m=md.match(/^#\s+(.+)$/m);return m?m[1].trim():'Carte mentale sans titre';}
 function renderLibrary(){
- const select=$('playlistSelect');
- select.innerHTML=library.playlists.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join('');
- select.value=library.activePlaylist;
+ const select=$('playlistSelect');select.innerHTML=library.playlists.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join('');select.value=library.activePlaylist;
  const cards=activeList().cards||[];
- $('savedCards').innerHTML=cards.length?cards.map(c=>`
-  <div class="saved-card">
-   <div class="saved-card-name">${safeText(c.name)}</div>
-   <div class="saved-card-actions">
-    <button data-open="${safeText(c.id)}">Ouvrir</button>
-    <button data-rename="${safeText(c.id)}">Renommer</button>
-   </div>
-  </div>`).join(''):'<div class="small">Cette playlist ne contient pas encore de carte.</div>';
+ $('savedCards').innerHTML=cards.length?cards.map(c=>`<div class="saved-card"><div class="saved-card-name">${safeText(c.name)}</div><div class="saved-card-actions"><button data-open="${safeText(c.id)}">Ouvrir</button><button data-rename="${safeText(c.id)}">Renommer</button></div></div>`).join(''):'<div class="small">Cette playlist ne contient pas encore de carte.</div>';
  $('savedCards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSavedCard(b.dataset.open));
  $('savedCards').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>renameSavedCard(b.dataset.rename));
 }
 function saveCurrentCard(){
- const md=$('source').value.trim();
- if(!md || !nodes.length){$('libraryStatus').textContent='Charge d’abord une carte Markdown.';return;}
- const suggested=cardTitle(md);
- const name=prompt('Nom de cette carte :',suggested);
- if(name===null)return;
- if(!name.trim()){alert('Le nom de la carte ne peut pas être vide.');return;}
- const card={id:'card_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:name.trim(),markdown:md,savedAt:new Date().toISOString()};
- activeList().cards.push(card);writeLibrary();renderLibrary();
- $('libraryStatus').textContent='Carte enregistrée dans « '+activeList().name+' ».';
+ const md=$('source').value.trim();if(!md||!nodes.length){$('libraryStatus').textContent='Charge d’abord une carte Markdown.';return;}
+ const name=prompt('Nom de cette carte :',cardTitle(md));if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}
+ activeList().cards.push({id:'card_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:name.trim(),markdown:md,savedAt:new Date().toISOString()});
+ writeLibrary();renderLibrary();$('libraryStatus').textContent='Carte enregistrée dans « '+activeList().name+' ».';
 }
-function openSavedCard(id){
- const card=activeList().cards.find(c=>c.id===id);if(!card)return;
- $('source').value=card.markdown;$('sourcebox').open=true;load();
- $('libraryStatus').textContent='Carte ouverte : '+card.name;
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function renameSavedCard(id){
- const card=activeList().cards.find(c=>c.id===id);if(!card)return;
- const name=prompt('Nouveau nom de la carte :',card.name);
- if(name===null)return;
- if(!name.trim()){alert('Le nom de la carte ne peut pas être vide.');return;}
- card.name=name.trim();writeLibrary();renderLibrary();
- $('libraryStatus').textContent='Nom de la carte modifié.';
-}
-function createPlaylist(){
- const name=prompt('Nom de la nouvelle playlist :');
- if(name===null)return;
- if(!name.trim()){alert('Le nom de la playlist ne peut pas être vide.');return;}
- const p={id:'playlist_'+Date.now(),name:name.trim(),cards:[]};
- library.playlists.push(p);library.activePlaylist=p.id;writeLibrary();renderLibrary();
- $('libraryStatus').textContent='Playlist créée : '+p.name;
-}
-function renameActivePlaylist(){
- const p=activeList();const name=prompt('Nouveau nom de la playlist :',p.name);
- if(name===null)return;
- if(!name.trim()){alert('Le nom de la playlist ne peut pas être vide.');return;}
- p.name=name.trim();writeLibrary();renderLibrary();
- $('libraryStatus').textContent='Playlist renommée.';
-}
+function openSavedCard(id){const card=activeList().cards.find(c=>c.id===id);if(!card)return;$('source').value=card.markdown;$('sourcebox').open=true;load();$('libraryStatus').textContent='Carte ouverte : '+card.name;window.scrollTo({top:0,behavior:'smooth'});}
+function renameSavedCard(id){const card=activeList().cards.find(c=>c.id===id);if(!card)return;const name=prompt('Nouveau nom de la carte :',card.name);if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}card.name=name.trim();writeLibrary();renderLibrary();$('libraryStatus').textContent='Nom de la carte modifié.';}
+function createPlaylist(){const name=prompt('Nom de la nouvelle playlist :');if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}const p={id:'playlist_'+Date.now(),name:name.trim(),cards:[]};library.playlists.push(p);library.activePlaylist=p.id;writeLibrary();renderLibrary();$('libraryStatus').textContent='Playlist créée : '+p.name;}
+function renameActivePlaylist(){const p=activeList(),name=prompt('Nouveau nom de la playlist :',p.name);if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}p.name=name.trim();writeLibrary();renderLibrary();$('libraryStatus').textContent='Playlist renommée.';}
 $('saveCard').onclick=saveCurrentCard;
-$('exportLibrary').onclick=()=>{
- const blob=new Blob([JSON.stringify(library,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='sauvegarde-cartes-mentales.json';a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('libraryStatus').textContent='Sauvegarde exportée.';
-};
-$('importLibrary').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const incoming=JSON.parse(await file.text());
-  if(!incoming || !Array.isArray(incoming.playlists) || !incoming.playlists.length ||
-     !incoming.playlists.every(p=>p && typeof p.id==='string' && typeof p.name==='string' && Array.isArray(p.cards))){
-   throw new Error('Format invalide');
-  }
-  if(!confirm('Restaurer cette sauvegarde ? La bibliothèque actuelle sera remplacée.')){e.target.value='';return;}
-  library=incoming;
-  if(!library.playlists.some(p=>p.id===library.activePlaylist))library.activePlaylist=library.playlists[0].id;
-  writeLibrary();renderLibrary();
-  $('libraryStatus').textContent='Sauvegarde restaurée.';
- }catch(err){alert('Fichier de sauvegarde invalide ou illisible.');}
- e.target.value='';
-});
-$('createPlaylist').onclick=createPlaylist;
-$('renamePlaylist').onclick=renameActivePlaylist;
+$('exportLibrary').onclick=()=>{const blob=new Blob([JSON.stringify(library,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sauvegarde-cartes-mentales.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('libraryStatus').textContent='Sauvegarde exportée.';};
+$('importLibrary').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const incoming=JSON.parse(await file.text());if(!incoming||!Array.isArray(incoming.playlists)||!incoming.playlists.length||!incoming.playlists.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.cards)))throw new Error('Format invalide');if(!confirm('Restaurer cette sauvegarde ? La bibliothèque actuelle sera remplacée.')){e.target.value='';return;}library=incoming;if(!library.playlists.some(p=>p.id===library.activePlaylist))library.activePlaylist=library.playlists[0].id;writeLibrary();renderLibrary();$('libraryStatus').textContent='Sauvegarde restaurée.';}catch(err){alert('Fichier de sauvegarde invalide ou illisible.');}e.target.value='';});
+$('createPlaylist').onclick=createPlaylist;$('renamePlaylist').onclick=renameActivePlaylist;
 $('playlistSelect').onchange=e=>{library.activePlaylist=e.target.value;writeLibrary();renderLibrary();};
 readLibrary();renderLibrary();
-
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('source').value=await f.text();load();}});
 $('load').onclick=load;
 $('pasteFocus').onclick=()=>{$('sourcebox').open=true;$('source').focus();$('source').scrollIntoView({behavior:'smooth',block:'center'});};
 $('clearSource').onclick=()=>{$('source').value='';$('source').focus();$('pasteStatus').textContent='Zone de texte effacée.';};
-$('pasteClipboard').onclick=async()=>{
- try{
-  const text=await navigator.clipboard.readText();
-  if(!text){$('pasteStatus').textContent='Le presse-papiers est vide.';return;}
-  $('source').value=text;$('pasteStatus').textContent='Texte collé. Appuie sur « Afficher la carte collée ».';
- }catch(e){
-  $('pasteStatus').textContent='Accès au presse-papiers refusé par le navigateur. Fais un appui long dans la zone de texte puis choisis « Coller ».';
-  $('source').focus();
- }
-};
+$('pasteClipboard').onclick=async()=>{try{const text=await navigator.clipboard.readText();if(!text){$('pasteStatus').textContent='Le presse-papiers est vide.';return;}$('source').value=text;$('pasteStatus').textContent='Texte collé. Appuie sur « Afficher la carte collée ».';
+}catch(e){$('pasteStatus').textContent='Accès refusé. Fais un appui long dans la zone de texte puis choisis « Coller ». ';$('source').focus();}};
 $('play').onclick=()=>playing?stop():start();
-$('next').onclick=()=>{stop();next();};
-$('prev').onclick=()=>{stop();show(current-1);};
-$('overview').onclick=()=>{stop();show(0);};
+$('next').onclick=()=>{stop();next();};$('prev').onclick=()=>{stop();show(current-1);};$('overview').onclick=()=>{stop();show(0);};
 $('delay').onchange=()=>{if(playing){stop();start();}};
-
-$('fullscreen').onclick=async()=>{
- try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
- catch(e){$('hint').textContent='Si le plein écran ne fonctionne pas sur ton téléphone, utilise le menu Chrome pour masquer les barres du navigateur.';}
-};
-window.addEventListener('resize',()=>{requestAnimationFrame(()=>requestAnimationFrame(fitPresentationText));});
-document.addEventListener('fullscreenchange',()=>{
- document.body.classList.toggle('fullscreen',!!document.fullscreenElement);
- setTimeout(()=>requestAnimationFrame(fitPresentationText),180);
- $('fullscreen').textContent=document.fullscreenElement?'Quitter le plein écran':'⛶ Plein écran';
-});
-// En présentation plein écran : toucher à droite avance, à gauche recule.
-$('touch-next').addEventListener('click',()=>{stop();next();});
-$('touch-prev').addEventListener('click',()=>{stop();show(current-1);});
-// Les flèches du clavier restent disponibles sur ordinateur.
-document.addEventListener('keydown',e=>{
- if(!document.fullscreenElement)return;
- if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();stop();next();}
- if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stop();show(current-1);}
- if(e.key==='Escape')stop();
-});
+$('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){$('hint').textContent='Si le plein écran ne fonctionne pas sur ton téléphone, utilise le menu Chrome.';}};
+window.addEventListener('resize',()=>requestAnimationFrame(fitPresentationText));
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fullscreen',!!document.fullscreenElement);setTimeout(fitPresentationText,180);$('fullscreen').textContent=document.fullscreenElement?'Quitter le plein écran':'⛶ Plein écran';});
+$('touch-next').addEventListener('click',()=>{stop();next();});$('touch-prev').addEventListener('click',()=>{stop();show(current-1);});
+document.addEventListener('keydown',e=>{if(!document.fullscreenElement)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();stop();next();}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stop();show(current-1);}if(e.key==='Escape')stop();});
 </script>
-</body></html>
+</body>
+</html>
