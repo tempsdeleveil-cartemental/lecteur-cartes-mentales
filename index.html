@@ -70,6 +70,77 @@ body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:a
 body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.fullscreen #slide{pointer-events:none}
 @media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen .history-item{font-size:clamp(19px,4vh,30px)}}
 @media(max-width:600px){header{align-items:flex-start}main{padding:8px}.tab-button{font-size:14px;min-height:54px;padding:8px 5px}#presentation{min-height:calc(100dvh - 180px);max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#managePanel #library{padding:14px}#managePanel .saved-card{align-items:flex-start;flex-direction:column}#managePanel .saved-card-actions{width:100%}#managePanel .saved-card-actions button,#managePanel .saved-card-actions select{flex:1;min-width:0}#topic{font-size:clamp(25px,5.5vw,34px)}#topic.secondary{font-size:clamp(34px,8vw,48px)}#subtopic{font-size:clamp(27px,6.5vw,38px)}}
+
+/* VERSION 6 — interface mobile agrandie et espace mieux exploité */
+html,body{min-height:100%;font-size:17px}
+header{padding:16px 18px;min-height:76px}
+header h1{font-size:20px}
+header p{font-size:14px}
+main{min-height:calc(100dvh - 76px);padding:14px;gap:14px}
+.tabbar{gap:10px;padding:6px 0}
+.tab-button{min-height:60px;font-size:17px;padding:12px}
+#managePanel{min-height:calc(100dvh - 170px);justify-content:space-between;gap:18px}
+#managePanel .toolbar{gap:10px}
+#managePanel .toolbar button,#managePanel .toolbar .filelabel,
+#managePanel .toolbar select{font-size:16px;min-height:50px;padding:11px 14px}
+#managePanel .small{font-size:15px;line-height:1.45}
+#managePanel #library{padding:18px;flex:1 1 auto;min-height:230px}
+#managePanel #library strong{font-size:21px}
+#managePanel .library-head .small{font-size:14px}
+#managePanel .library-controls{gap:10px;margin-top:14px}
+#managePanel #playlistSelect{min-width:180px}
+#managePanel #savedCards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+#managePanel .saved-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;width:100%;min-width:0;padding:15px}
+#managePanel .saved-card-name{display:block;width:100%;min-width:0;max-width:100%;font-size:18px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;word-break:normal;flex:none}
+#managePanel .saved-card-actions{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+#managePanel .saved-card-actions button,#managePanel .saved-card-actions select{font-size:15px;min-height:44px;padding:9px 12px;flex:1 1 auto;max-width:none}
+#managePanel #libraryStatus{font-size:14px}
+#managePanel #sourcebox{padding:16px}
+#managePanel #sourcebox summary{font-size:17px;font-weight:700}
+#managePanel #sourcebox .small{font-size:14px}
+#managePanel #source{font-size:15px;line-height:1.6;min-height:clamp(190px,26vh,300px);padding:14px}
+#managePanel #pasteClipboard,#managePanel #clearSource{font-size:15px;min-height:46px}
+#viewPanel{min-height:calc(100dvh - 150px)}
+#presentation{min-height:calc(100dvh - 190px)}
+#status{font-size:14px}
+#hint{font-size:14px}
+@media(max-width:600px){
+ html,body{font-size:17px}
+ header{padding:14px 12px;min-height:72px}
+ header h1{font-size:19px}
+ header p{font-size:13px}
+ main{padding:10px;min-height:calc(100dvh - 72px);gap:12px}
+ .tab-button{font-size:15px;line-height:1.25;min-height:58px;padding:8px 6px}
+ #managePanel{min-height:calc(100dvh - 155px);gap:16px}
+ #managePanel .toolbar{align-items:stretch}
+ #managePanel .toolbar button,#managePanel .toolbar .filelabel{font-size:15px;min-height:48px;padding:10px 11px;flex:1 1 calc(50% - 10px);justify-content:center;text-align:center}
+ #managePanel .toolbar .spacer{display:none}
+ #managePanel .toolbar label.small{font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #managePanel .toolbar select{font-size:16px;min-height:46px}
+ #managePanel #library{padding:14px;min-height:210px}
+ #managePanel #library strong{font-size:20px}
+ #managePanel .library-head{align-items:flex-start}
+ #managePanel .library-head>button{font-size:15px;min-height:48px}
+ #managePanel .library-controls{display:flex;align-items:stretch}
+ #managePanel .library-controls>label,
+ #managePanel .library-controls>button{flex:1 1 calc(50% - 8px);min-width:0}
+ #managePanel #playlistSelect{width:100%;min-width:0;min-height:46px;font-size:15px}
+ #managePanel #savedCards{grid-template-columns:1fr;gap:10px}
+ #managePanel .saved-card{padding:14px;gap:11px}
+ #managePanel .saved-card-name{font-size:18px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+ #managePanel .saved-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #managePanel .saved-card-actions button,#managePanel .saved-card-actions select{width:100%;min-width:0;max-width:none;font-size:14px;min-height:44px;padding:8px 7px}
+ #managePanel #sourcebox{padding:13px}
+ #managePanel #sourcebox summary{font-size:16px}
+ #managePanel #source{min-height:clamp(190px,25vh,280px);font-size:14px}
+ #managePanel #pasteClipboard,#managePanel #clearSource{font-size:14px;min-height:46px;flex:1 1 auto}
+ #managePanel #libraryStatus{font-size:13px}
+ #presentation{min-height:calc(100dvh - 170px);padding:16px}
+}
+@media(min-width:700px){
+ #managePanel #savedCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
