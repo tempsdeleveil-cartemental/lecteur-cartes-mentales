@@ -150,41 +150,69 @@ main{min-height:calc(100dvh - 76px);padding:14px;gap:14px}
 <button type="button" class="tab-button active" id="tabManage" aria-selected="true">1. Commandes et bibliothèque</button>
 <button type="button" class="tab-button" id="tabView" aria-selected="false">2. Affichage de la carte</button>
 </nav>
+
 <div id="managePanel" class="tab-panel active">
-<div class="toolbar">
-<label class="filelabel">Importer un fichier .md<input id="file" type="file" accept=".md,.markdown,.txt,text/plain"></label>
-<button id="pasteFocus">Coller du Markdown</button><button id="load" class="primary">Afficher la carte collée</button>
-<span class="spacer"></span><button id="prev" disabled>← Précédent</button><button id="play" class="primary" disabled>▶ Lecture</button><button id="next" disabled>Suivant →</button>
+  <div class="toolbar">
+    <label class="filelabel">Importer un fichier .md<input id="file" type="file" accept=".md,.markdown,.txt,text/plain"></label>
+    <button id="pasteFocus">Coller du Markdown</button>
+    <button id="load" class="primary">Afficher la carte collée</button>
+    <span class="spacer"></span>
+    <button id="prev" disabled>← Précédent</button>
+    <button id="play" class="primary" disabled>▶ Lecture</button>
+    <button id="next" disabled>Suivant →</button>
+  </div>
+
+  <div class="toolbar">
+    <label class="small">Durée par étape
+      <select id="delay">
+        <option value="4">4 s</option><option value="6" selected>6 s</option>
+        <option value="8">8 s</option><option value="10">10 s</option>
+        <option value="15">15 s</option><option value="20">20 s</option>
+      </select>
+    </label>
+    <span class="small">Déroulement : branche → sous-branche → chaque point séparément</span>
+    <button id="overview">Début de la présentation</button>
+    <span id="status">Aucune carte chargée</span>
+  </div>
+
+  <section id="library">
+    <div class="library-head">
+      <div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div>
+      <button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button>
+    </div>
+    <div class="library-controls">
+      <label class="small">Playlist <select id="playlistSelect"></select></label>
+      <button id="createPlaylist">＋ Nouvelle playlist</button>
+      <button id="renamePlaylist">Renommer la playlist</button>
+      <button id="exportLibrary">Exporter la sauvegarde</button>
+      <label class="filelabel">Restaurer une sauvegarde<input id="importLibrary" type="file" accept=".json,application/json"></label>
+    </div>
+    <div id="savedCards"></div>
+    <div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
+  </section>
+
+  <details id="sourcebox" open>
+    <summary>Coller ou modifier directement la carte en Markdown</summary>
+    <div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la ci-dessous, puis appuie sur « Afficher la carte collée ».</div>
+    <textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
+    <div class="toolbar">
+      <button id="pasteClipboard">Coller depuis le presse-papiers</button>
+      <button id="clearSource">Effacer le texte</button>
+      <span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long.</span>
+    </div>
+  </details>
 </div>
-<div class="toolbar">
-<label class="small">Durée par étape <select id="delay"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label>
-<span class="small">Déroulement : branche → sous-branche → chaque point séparément</span>
-<button id="overview">Début de la présentation</button><span id="status">Aucune carte chargée</span>
-</div>
-</div>
+
 <div id="viewPanel" class="tab-panel">
-<section id="presentation">
-<button id="touch-prev" type="button" aria-label="Étape précédente"></button><button id="touch-next" type="button" aria-label="Étape suivante"></button>
-<div id="progress"><div id="progressbar"></div></div>
-<div id="empty"><h2>Importe ta carte mentale</h2><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
-<div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><h3 id="subtopic" hidden></h3><div id="history"></div></div>
-<div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
-</section>
-<div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
-</div>
-<div id="library"
-<div class="library-head"><div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div><button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button></div>
-<div class="library-controls">
-<label class="small">Playlist <select id="playlistSelect"></select></label>
-<button id="createPlaylist">＋ Nouvelle playlist</button><button id="renamePlaylist">Renommer la playlist</button>
-<button id="exportLibrary">Exporter la sauvegarde</button>
-<label class="filelabel">Restaurer une sauvegarde<input id="importLibrary" type="file" accept=".json,application/json"></label>
-</div><div id="savedCards"></div><div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
-<details id="sourcebox" open><summary>Coller ou modifier directement la carte en Markdown</summary>
-<div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la ci-dessous, puis appuie sur « Afficher la carte collée ».</div>
-<textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
-<div class="toolbar"><button id="pasteClipboard">Coller depuis le presse-papiers</button><button id="clearSource">Effacer le texte</button><span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long.</span></div>
-</details>
+  <section id="presentation">
+    <button id="touch-prev" type="button" aria-label="Étape précédente"></button>
+    <button id="touch-next" type="button" aria-label="Étape suivante"></button>
+    <div id="progress"><div id="progressbar"></div></div>
+    <div id="empty"><h2>Importe ta carte mentale</h2><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
+    <div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><h3 id="subtopic" hidden></h3><div id="history"></div></div>
+    <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
+  </section>
+  <div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
 </div>
 </main>
 <script>
