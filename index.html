@@ -21,7 +21,7 @@ main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-directi
 #progressbar{height:100%;width:0;background:#fff;transition:width .35s ease}
 #slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;opacity:1;transform:translateY(0);transition:opacity .32s ease,transform .32s ease}
 #slide.changing{opacity:0;transform:translateY(12px)}
-#crumb{color:rgba(255,255,255,.30);font-size:clamp(10px,1.2vw,13px);font-weight:500;margin-bottom:clamp(12px,2vh,24px);line-height:1.35}
+#crumb{color:rgba(255,255,255,.58);font-size:clamp(12px,1.6vw,17px);font-weight:600;margin:0 auto clamp(14px,2.5vh,28px);line-height:1.45;text-align:center;max-width:1200px;width:100%;overflow-wrap:anywhere}
 #topic{font-size:clamp(36px,6vw,76px);line-height:1.08;margin:0 auto 22px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:850;color:#fff;text-align:center;flex:none}
 #topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px}
 #subtopic{font-size:clamp(23px,3.6vw,42px);line-height:1.15;font-weight:750;text-align:center;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
@@ -142,15 +142,15 @@ function draw(){
  slide.classList.add('changing');
  setTimeout(()=>{
   if(token!==drawToken)return;
-  const rootIndex=branchRoot(item.node),rootNode=nodes[rootIndex];
-  const isSubbranch=node.level>2;
   $('empty').hidden=true;slide.hidden=false;
-  $('crumb').textContent='';
-  $('topic').textContent=rootNode.title;
-  $('topic').classList.toggle('secondary',rootNode.level>2);
+  // Afficher tous les titres parents (#, ##, ###) au-dessus du titre courant.
+  const ancestors=[];let parent=node.parent;
+  while(parent!==null){ancestors.unshift(nodes[parent].title);parent=nodes[parent].parent;}
+  $('crumb').textContent=ancestors.join('  ›  ');
+  $('topic').textContent=node.title;
+  $('topic').classList.toggle('secondary',node.level>=3);
   const subtopic=$('subtopic');
-  if(isSubbranch){subtopic.hidden=false;subtopic.textContent=node.title;}
-  else{subtopic.hidden=true;subtopic.textContent='';}
+  subtopic.hidden=true;subtopic.textContent='';
   const history=$('history');
   if(item.type==='heading'){
    history.innerHTML='';
@@ -174,7 +174,7 @@ function fitPresentationText(){
  topic.style.fontSize=title+'px';subtopic.style.fontSize=sub+'px';
  [...history.children].forEach(el=>el.style.fontSize=body+'px');
  const available=presentation.clientHeight-(document.fullscreenElement?170:130);
- const total=()=>topic.scrollHeight+(subtopic.hidden?0:subtopic.scrollHeight)+history.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0);
+ const total=()=>$('crumb').scrollHeight+topic.scrollHeight+(subtopic.hidden?0:subtopic.scrollHeight)+history.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0)+parseFloat(getComputedStyle($('crumb')).marginBottom||0);
  let guard=0;
  while(total()>available&&guard++<120){
   if(body>18){body--;[...history.children].forEach(el=>el.style.fontSize=body+'px');}
