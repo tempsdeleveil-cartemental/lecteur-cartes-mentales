@@ -14,8 +14,23 @@ h1{font-size:17px;margin:0}header p{font-size:12px;color:#999;margin:2px 0 0}
 button,.filelabel,select{font:inherit;color:#fff;background:#171717;border:1px solid #444;border-radius:8px;padding:9px 12px}
 button:active,.filelabel:active{background:#333}button:disabled{opacity:.35}.primary{background:#303030;border-color:#777}
 .filelabel{display:inline-flex;align-items:center;cursor:pointer}input[type=file]{display:none}
-main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;background:#000}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}.small{font-size:12px;color:#999}
+main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px;flex:1;background:#000}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spacer{flex:1}.small{font-size:14px;color:#aaa}
+.tabbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:0;z-index:20;background:#000;padding:4px 0}
+.tab-button{min-height:52px;font-size:17px;font-weight:750;border:1px solid #555;background:#171717}
+.tab-button.active{background:#eee;color:#000;border-color:#fff}
+.tab-panel{display:none;min-width:0}
+.tab-panel.active{display:flex;flex-direction:column;gap:14px}
+#managePanel{padding:4px 0 14px}
+#viewPanel{min-height:calc(100dvh - 150px)}
+#managePanel .toolbar button,#managePanel .filelabel,#managePanel select{font-size:16px;min-height:46px}
+#managePanel #library{padding:18px}
+#managePanel #library strong{font-size:20px}
+#managePanel .library-controls{gap:10px}
+#managePanel #savedCards{grid-template-columns:1fr}
+#managePanel .saved-card{padding:14px}
+#managePanel .saved-card-name{font-size:16px}
+#managePanel .saved-card-actions button,#managePanel .saved-card-actions select{font-size:14px;padding:9px 10px}
 #presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);overflow:hidden;background:#000;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column}
 #progress{height:2px;background:#292929;overflow:hidden;margin-bottom:16px;flex:none}
 #progressbar{height:100%;width:0;background:#fff;transition:width .35s ease}
@@ -42,23 +57,29 @@ summary{cursor:pointer;color:#ddd}textarea{width:100%;min-height:150px;margin-to
 #savedCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
 .saved-card{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111;border:1px solid #333;border-radius:8px;padding:9px;min-width:0}
 .saved-card-name{overflow-wrap:anywhere;font-size:13px;flex:1}.saved-card-actions{display:flex;gap:5px;flex-wrap:wrap}
-.saved-card-actions button{font-size:12px;padding:6px 8px}#libraryStatus{margin-top:8px}
+.saved-card-actions button,.saved-card-actions select{font-size:12px;padding:6px 8px}.saved-card-actions select{max-width:145px;background:#171717;color:#fff;border:1px solid #444;border-radius:7px}#libraryStatus{margin-top:8px}
 #touch-prev,#touch-next{display:none}
 body.fullscreen{overflow:hidden;background:#000}
-body.fullscreen header,body.fullscreen main>.toolbar,body.fullscreen #library,body.fullscreen #sourcebox,body.fullscreen #hint{display:none!important}
+body.fullscreen header,body.fullscreen .tabbar,body.fullscreen #managePanel,body.fullscreen #hint{display:none!important}
 body.fullscreen main{display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0}
+body.fullscreen #viewPanel{display:block!important;height:100dvh}
 body.fullscreen #presentation{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-height:none;margin:0;padding:clamp(24px,6vw,90px);z-index:9999;background:#000}
 body.fullscreen #progress{margin-bottom:clamp(12px,2.5vh,26px)}
 body.fullscreen #bottom{font-size:12px;padding-top:12px}
 body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:absolute;top:8%;bottom:8%;width:34%;z-index:5;border:0;background:transparent;border-radius:0;padding:0;touch-action:manipulation}
 body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.fullscreen #slide{pointer-events:none}
 @media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen .history-item{font-size:clamp(19px,4vh,30px)}}
-@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(25px,5.5vw,34px)}#topic.secondary{font-size:clamp(34px,8vw,48px)}#subtopic{font-size:clamp(27px,6.5vw,38px)}}
+@media(max-width:600px){header{align-items:flex-start}main{padding:8px}.tab-button{font-size:14px;min-height:54px;padding:8px 5px}#presentation{min-height:calc(100dvh - 180px);max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#managePanel #library{padding:14px}#managePanel .saved-card{align-items:flex-start;flex-direction:column}#managePanel .saved-card-actions{width:100%}#managePanel .saved-card-actions button,#managePanel .saved-card-actions select{flex:1;min-width:0}#topic{font-size:clamp(25px,5.5vw,34px)}#topic.secondary{font-size:clamp(34px,8vw,48px)}#subtopic{font-size:clamp(27px,6.5vw,38px)}}
 </style>
 </head>
 <body>
 <header><div><h1>Présentation de cartes mentales</h1><p>Lecture automatique de vos fichiers Markdown</p></div><button id="fullscreen">⛶ Plein écran</button></header>
 <main>
+<nav class="tabbar" aria-label="Navigation de l'application">
+<button type="button" class="tab-button active" id="tabManage" aria-selected="true">1. Commandes et bibliothèque</button>
+<button type="button" class="tab-button" id="tabView" aria-selected="false">2. Affichage de la carte</button>
+</nav>
+<div id="managePanel" class="tab-panel active">
 <div class="toolbar">
 <label class="filelabel">Importer un fichier .md<input id="file" type="file" accept=".md,.markdown,.txt,text/plain"></label>
 <button id="pasteFocus">Coller du Markdown</button><button id="load" class="primary">Afficher la carte collée</button>
@@ -69,6 +90,8 @@ body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.full
 <span class="small">Déroulement : branche → sous-branche → chaque point séparément</span>
 <button id="overview">Début de la présentation</button><span id="status">Aucune carte chargée</span>
 </div>
+</div>
+<div id="viewPanel" class="tab-panel">
 <section id="presentation">
 <button id="touch-prev" type="button" aria-label="Étape précédente"></button><button id="touch-next" type="button" aria-label="Étape suivante"></button>
 <div id="progress"><div id="progressbar"></div></div>
@@ -77,7 +100,8 @@ body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.full
 <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
 </section>
 <div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
-<section id="library">
+</div>
+<div id="library"
 <div class="library-head"><div><strong>Ma bibliothèque de cartes</strong><div class="small">Enregistre tes cartes et classe-les dans des playlists.</div></div><button id="saveCard" class="primary" disabled>＋ Enregistrer cette carte</button></div>
 <div class="library-controls">
 <label class="small">Playlist <select id="playlistSelect"></select></label>
@@ -85,15 +109,27 @@ body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.full
 <button id="exportLibrary">Exporter la sauvegarde</button>
 <label class="filelabel">Restaurer une sauvegarde<input id="importLibrary" type="file" accept=".json,application/json"></label>
 </div><div id="savedCards"></div><div id="libraryStatus" class="small">Les cartes enregistrées apparaîtront ici.</div>
-</section>
 <details id="sourcebox" open><summary>Coller ou modifier directement la carte en Markdown</summary>
 <div class="small" style="margin-top:8px">Copie ta carte mentale au format Markdown, colle-la ci-dessous, puis appuie sur « Afficher la carte collée ».</div>
 <textarea id="source" placeholder="# Sujet central&#10;## Branche 1&#10;Explication de la branche&#10;### Sous-branche&#10;- Premier point&#10;- Deuxième point"></textarea>
 <div class="toolbar"><button id="pasteClipboard">Coller depuis le presse-papiers</button><button id="clearSource">Effacer le texte</button><span class="small" id="pasteStatus">Le collage manuel fonctionne aussi avec un appui long.</span></div>
 </details>
+</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
+function activateTab(which){
+ const manage=which==='manage';
+ $('managePanel').classList.toggle('active',manage);
+ $('viewPanel').classList.toggle('active',!manage);
+ $('tabManage').classList.toggle('active',manage);
+ $('tabView').classList.toggle('active',!manage);
+ $('tabManage').setAttribute('aria-selected',String(manage));
+ $('tabView').setAttribute('aria-selected',String(!manage));
+ if(!manage)requestAnimationFrame(()=>fitPresentationText());
+}
+$('tabManage').addEventListener('click',()=>activateTab('manage'));
+$('tabView').addEventListener('click',()=>activateTab('view'));
 let nodes=[],steps=[],current=0,timer=null,playing=false,drawToken=0;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function parseMarkdown(md){
@@ -194,7 +230,7 @@ function load(){
  stop();nodes=parseMarkdown($('source').value);
  if(!nodes.length){$('status').textContent='Aucun titre Markdown détecté';return;}
  buildSteps();current=0;$('status').textContent=nodes.length+' sujets · '+steps.length+' étapes';
- $('play').disabled=false;$('next').disabled=false;$('prev').disabled=false;$('saveCard').disabled=false;draw();
+ $('play').disabled=false;$('next').disabled=false;$('prev').disabled=false;$('saveCard').disabled=false;draw();activateTab('view');
 }
 // Bibliothèque locale : clé et structure conservées pour retrouver les cartes déjà enregistrées.
 const LIB_KEY='lecteur_cartes_mentales_bibliotheque_v1';
@@ -207,9 +243,11 @@ function cardTitle(md){const m=md.match(/^#\s+(.+)$/m);return m?m[1].trim():'Car
 function renderLibrary(){
  const select=$('playlistSelect');select.innerHTML=library.playlists.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join('');select.value=library.activePlaylist;
  const cards=activeList().cards||[];
- $('savedCards').innerHTML=cards.length?cards.map(c=>`<div class="saved-card"><div class="saved-card-name">${safeText(c.name)}</div><div class="saved-card-actions"><button data-open="${safeText(c.id)}">Ouvrir</button><button data-rename="${safeText(c.id)}">Renommer</button></div></div>`).join(''):'<div class="small">Cette playlist ne contient pas encore de carte.</div>';
+ $('savedCards').innerHTML=cards.length?cards.map(c=>`<div class="saved-card"><div class="saved-card-name">${safeText(c.name)}</div><div class="saved-card-actions"><button data-open="${safeText(c.id)}">Ouvrir</button><button data-rename="${safeText(c.id)}">Renommer</button><select data-move-target="${safeText(c.id)}" aria-label="Playlist de destination">${library.playlists.filter(p=>p.id!==library.activePlaylist).map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join('')}</select><button data-move="${safeText(c.id)}" ${library.playlists.length<2?'disabled':''}>Déplacer</button><button data-delete="${safeText(c.id)}">Supprimer</button></div></div>`).join(''):'<div class="small">Cette playlist ne contient pas encore de carte.</div>';
  $('savedCards').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSavedCard(b.dataset.open));
  $('savedCards').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>renameSavedCard(b.dataset.rename));
+ $('savedCards').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteSavedCard(b.dataset.delete));
+ $('savedCards').querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const select=$('savedCards').querySelector(`[data-move-target="${CSS.escape(b.dataset.move)}"]`);if(select&&select.value)moveSavedCard(b.dataset.move,select.value);});
 }
 function saveCurrentCard(){
  const md=$('source').value.trim();if(!md||!nodes.length){$('libraryStatus').textContent='Charge d’abord une carte Markdown.';return;}
@@ -219,6 +257,24 @@ function saveCurrentCard(){
 }
 function openSavedCard(id){const card=activeList().cards.find(c=>c.id===id);if(!card)return;$('source').value=card.markdown;$('sourcebox').open=true;load();$('libraryStatus').textContent='Carte ouverte : '+card.name;window.scrollTo({top:0,behavior:'smooth'});}
 function renameSavedCard(id){const card=activeList().cards.find(c=>c.id===id);if(!card)return;const name=prompt('Nouveau nom de la carte :',card.name);if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}card.name=name.trim();writeLibrary();renderLibrary();$('libraryStatus').textContent='Nom de la carte modifié.';}
+function deleteSavedCard(id){
+ const playlist=activeList(),index=playlist.cards.findIndex(c=>c.id===id);
+ if(index<0)return;
+ const card=playlist.cards[index];
+ if(!confirm('Supprimer définitivement « '+card.name+' » de cette playlist ?'))return;
+ playlist.cards.splice(index,1);writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Carte supprimée de la bibliothèque.';
+}
+function moveSavedCard(id,destinationId){
+ const source=activeList(),destination=library.playlists.find(p=>p.id===destinationId);
+ if(!destination||destination.id===source.id)return;
+ const index=source.cards.findIndex(c=>c.id===id);if(index<0)return;
+ const card=source.cards[index];
+ if(destination.cards.some(c=>c.id===id)){alert('Cette carte existe déjà dans la playlist de destination.');return;}
+ source.cards.splice(index,1);destination.cards.push(card);
+ writeLibrary();renderLibrary();
+ $('libraryStatus').textContent='Carte déplacée vers « '+destination.name+' ».';
+}
 function createPlaylist(){const name=prompt('Nom de la nouvelle playlist :');if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}const p={id:'playlist_'+Date.now(),name:name.trim(),cards:[]};library.playlists.push(p);library.activePlaylist=p.id;writeLibrary();renderLibrary();$('libraryStatus').textContent='Playlist créée : '+p.name;}
 function renameActivePlaylist(){const p=activeList(),name=prompt('Nouveau nom de la playlist :',p.name);if(name===null)return;if(!name.trim()){alert('Le nom ne peut pas être vide.');return;}p.name=name.trim();writeLibrary();renderLibrary();$('libraryStatus').textContent='Playlist renommée.';}
 $('saveCard').onclick=saveCurrentCard;
