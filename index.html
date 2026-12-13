@@ -18,8 +18,10 @@ main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-directi
 .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}.small{font-size:12px;color:#999}
 #presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);overflow:hidden;background:#000;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column}
 #progress{height:2px;background:#292929;overflow:hidden;margin-bottom:16px;flex:none}#progressbar{height:100%;width:0;background:#fff;transition:width .25s}
-#slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;transition:opacity .35s,transform .35s}
-#slide.changing{opacity:0;transform:translateY(12px)}
+#slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;opacity:1;transform:translateY(0);transition:opacity .48s cubic-bezier(.22,.61,.36,1),transform .48s cubic-bezier(.22,.61,.36,1)}
+#slide.changing{opacity:0;transform:translateY(18px)}
+#subtopic{font-size:clamp(23px,3.6vw,42px);line-height:1.15;font-weight:750;text-align:left;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
+#subtopic[hidden]{display:none}
 #crumb{color:rgba(255,255,255,.42);font-size:clamp(10px,1.25vw,13px);font-weight:500;margin-bottom:clamp(14px,3vh,28px);line-height:1.35}
 #topic{font-size:clamp(36px,6vw,76px);line-height:1.08;margin:0 auto 22px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:850;color:#fff;text-align:center;flex:none}
 #topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px;color:#fff}
@@ -73,8 +75,8 @@ body.fullscreen #slide{pointer-events:none}
 <section id="presentation">
 <button id="touch-prev" type="button" aria-label="Étape précédente"></button><button id="touch-next" type="button" aria-label="Étape suivante"></button>
 <div id="progress"><div id="progressbar"></div></div>
-<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présente les idées progressivement, en conservant le contexte et les points déjà parcourus.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
-<div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><div id="history"></div></div>
+<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présente les idées progressivement. Les points précédents restent visibles dans la sous-branche active et disparaissent au changement de sous-branche.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
+<div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><h3 id="subtopic" hidden></h3><div id="history"></div></div>
 <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
 </section>
 <div id="hint" class="small">Conseil : passe en plein écran pour suivre les étapes sans distraction.</div>
@@ -95,7 +97,7 @@ body.fullscreen #slide{pointer-events:none}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let nodes=[],steps=[],current=0,timer=null,playing=false;
+let nodes=[],steps=[],current=0,timer=null,playing=false,drawToken=0;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function parseMarkdown(md){
  const lines=md.replace(/\r/g,'').split('\n'),result=[];let currentNode=null;
@@ -133,47 +135,68 @@ function buildSteps(){
  nodes.forEach((n,i)=>{if(n.parent===null)visit(i);});
 }
 function pathFor(i){const a=[];while(i!==null){a.unshift(nodes[i].title);i=nodes[i].parent;}return a;}
-function draw(){
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+function branchRoot(index){
+ let cursor=index, candidate=index;
+ while(cursor!==null){
+  if(nodes[cursor].level===2)candidate=cursor;
+  cursor=nodes[cursor].parent;
+ }
+ return candidate;
+}
+async function draw(){
  if(!steps.length)return;
- const item=steps[current],node=nodes[item.node];
- $('empty').hidden=true;$('slide').hidden=false;$('slide').classList.add('changing');
- setTimeout(()=>{
-  const ancestors=pathFor(item.node);
-  $('crumb').textContent=ancestors.slice(0,-1).join('  ›  ')||'SUJET CENTRAL';
-  $('topic').textContent=node.title;
-  $('topic').classList.toggle('secondary',node.level>1);
-  const history=$('history');
-  if(item.type==='heading'){
-   history.innerHTML='<div class="history-item active"><span class="arrow">▶</span>'+inline(node.title)+'</div>';
-  }else{
-   const content=splitContent(node.lines);
-   history.innerHTML=content.slice(0,item.contentIndex+1).map((entry,i)=>{
-    const active=i===item.contentIndex;
-    return '<div class="history-item '+(active?'active':'')+'"><span class="arrow">'+(active?'▶':'')+'</span>'+inline(entry.text)+'</div>';
-   }).join('');
-  }
-  $('step').textContent=(current+1)+' / '+steps.length;
-  $('progressbar').style.width=((current+1)/steps.length*100)+'%';
-  $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
-  $('slide').classList.remove('changing');
-  fitPresentationText();
- },120);
+ const token=++drawToken;
+ const item=steps[current],node=nodes[item.node],slide=$('slide');
+ // Fade the old screen out fully before changing its content.
+ slide.classList.add('changing');
+ await wait(480);
+ if(token!==drawToken)return;
+ const rootIndex=branchRoot(item.node);
+ const rootNode=nodes[rootIndex];
+ const isSubbranch=node.level>2;
+ $('empty').hidden=true;slide.hidden=false;
+ $('crumb').textContent=pathFor(rootIndex).slice(0,-1).join('  ›  ')||'SUJET CENTRAL';
+ $('topic').textContent=rootNode.title;
+ $('topic').classList.toggle('secondary',rootNode.level>2);
+ const subtopic=$('subtopic');
+ if(isSubbranch){subtopic.hidden=false;subtopic.textContent=node.title;}
+ else{subtopic.hidden=true;subtopic.textContent='';}
+ const history=$('history');
+ if(item.type==='heading'){
+  history.innerHTML='';
+ }else{
+  const content=splitContent(node.lines);
+  // Only retain the points belonging to the current branch/sub-branch.
+  // Previous sub-branches are cleared as soon as a new one becomes active.
+  history.innerHTML=content.slice(0,item.contentIndex+1).map((entry,i)=>{
+   const active=i===item.contentIndex;
+   return '<div class="history-item '+(active?'active':'')+'"><span class="arrow">'+(active?'▶':'')+'</span>'+inline(entry.text)+'</div>';
+  }).join('');
+ }
+ $('step').textContent=(current+1)+' / '+steps.length;
+ $('progressbar').style.width=((current+1)/steps.length*100)+'%';
+ $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
+ requestAnimationFrame(()=>{slide.classList.remove('changing');fitPresentationText();});
 }
 function fitPresentationText(){
- const presentation=$('presentation'),topic=$('topic'),history=$('history');
+ const presentation=$('presentation'),topic=$('topic'),subtopic=$('subtopic'),history=$('history');
  if(!presentation||$('slide').hidden)return;
  const full=document.fullscreenElement;
- const available=presentation.clientHeight-(full?180:150);
- let title=window.innerWidth<700?52:76,body=window.innerWidth<700?30:36;
+ const available=presentation.clientHeight-(full?190:155);
+ let title=window.innerWidth<700?48:72,sub=window.innerWidth<700?30:40,body=window.innerWidth<700?28:34;
  topic.style.fontSize=title+'px';
+ subtopic.style.fontSize=sub+'px';
  const items=[...history.children];
  items.forEach(el=>el.style.fontSize=body+'px');
- const total=()=>topic.scrollHeight+history.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0);
+ const total=()=>topic.scrollHeight+(subtopic.hidden?0:subtopic.scrollHeight)+history.scrollHeight+
+   parseFloat(getComputedStyle(topic).marginBottom||0)+(subtopic.hidden?0:parseFloat(getComputedStyle(subtopic).marginBottom||0));
  let guard=0;
- while(total()>available&&guard++<120){
+ while(total()>available&&guard++<150){
   if(body>17){body--;items.forEach(el=>el.style.fontSize=body+'px');}
-  if(total()>available&&title>25){title--;topic.style.fontSize=title+'px';}
-  if(body<=17&&title<=25)break;
+  if(total()>available&&sub>21){sub--;subtopic.style.fontSize=sub+'px';}
+  if(total()>available&&title>24){title--;topic.style.fontSize=title+'px';}
+  if(body<=17&&sub<=21&&title<=24)break;
  }
 }
 function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
