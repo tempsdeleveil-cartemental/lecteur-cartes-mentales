@@ -141,6 +141,129 @@ main{min-height:calc(100dvh - 76px);padding:14px;gap:14px}
  #managePanel #savedCards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* CORRECTION : premier onglet organisé verticalement, adapté au téléphone */
+#managePanel .toolbar,
+#managePanel .library-controls {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  flex-wrap:nowrap;
+  width:100%;
+  gap:12px;
+}
+#managePanel .toolbar > *,
+#managePanel .library-controls > * {
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+#managePanel .toolbar .spacer { display:none; }
+#managePanel .toolbar button,
+#managePanel .toolbar .filelabel,
+#managePanel .library-controls button,
+#managePanel .library-controls .filelabel,
+#managePanel .library-controls select {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:52px;
+  width:100%;
+  font-size:17px;
+  line-height:1.3;
+  padding:12px 14px;
+}
+#managePanel .toolbar label.small,
+#managePanel .library-controls label.small {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  font-size:16px;
+  width:100%;
+}
+#managePanel .toolbar label.small select,
+#managePanel .library-controls label.small select {
+  width:100%;
+  min-height:50px;
+  font-size:17px;
+}
+#managePanel .toolbar #status,
+#managePanel .toolbar .small {
+  display:block;
+  width:100%;
+  font-size:15px;
+  line-height:1.45;
+  text-align:left;
+}
+#managePanel .library-head {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+}
+#managePanel .library-head > button {
+  width:100%;
+  min-height:52px;
+  font-size:17px;
+}
+#managePanel #savedCards {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+#managePanel .saved-card {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  gap:12px;
+  padding:15px;
+}
+#managePanel .saved-card-name {
+  display:block;
+  width:100%;
+  font-size:18px;
+  line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#managePanel .saved-card-actions {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  gap:8px;
+}
+#managePanel .saved-card-actions button,
+#managePanel .saved-card-actions select {
+  width:100%;
+  max-width:none;
+  min-height:48px;
+  font-size:16px;
+  padding:10px 12px;
+}
+#managePanel #sourcebox { width:100%; padding:16px; }
+#managePanel #sourcebox summary { font-size:17px; line-height:1.4; }
+#managePanel #source { width:100%; min-height:240px; font-size:15px; line-height:1.6; }
+#managePanel #pasteClipboard,
+#managePanel #clearSource { width:100%; min-height:48px; font-size:16px; }
+@media(min-width:700px) {
+  #managePanel { max-width:760px; width:100%; margin:0 auto; }
+}
+@media(max-width:600px) {
+  #managePanel .toolbar,
+  #managePanel .library-controls { gap:10px; }
+  #managePanel .toolbar button,
+  #managePanel .toolbar .filelabel,
+  #managePanel .library-controls button,
+  #managePanel .library-controls .filelabel,
+  #managePanel .library-controls select { min-height:50px; font-size:16px; }
+}
+
 </style>
 </head>
 <body>
