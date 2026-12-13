@@ -6,32 +6,29 @@
 <meta name="theme-color" content="#000000">
 <title>Lecteur de cartes mentales — Présentation</title>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
+:root{color-scheme:dark}*{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 body{min-height:100dvh;display:flex;flex-direction:column}
 header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#050505;border-bottom:1px solid #222}
 h1{font-size:17px;margin:0}header p{font-size:12px;color:#999;margin:2px 0 0}
 button,.filelabel,select{font:inherit;color:#fff;background:#171717;border:1px solid #444;border-radius:8px;padding:9px 12px}
-button:active,.filelabel:active{background:#333}button:disabled{opacity:.35}.primary{background:#303030;border-color:#777}.filelabel{display:inline-flex;align-items:center;cursor:pointer}input[type=file]{display:none}
+button:active,.filelabel:active{background:#333}button:disabled{opacity:.35}.primary{background:#303030;border-color:#777}
+.filelabel{display:inline-flex;align-items:center;cursor:pointer}input[type=file]{display:none}
 main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;background:#000}
 .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}.small{font-size:12px;color:#999}
 #presentation{position:relative;flex:1;min-height:460px;max-height:calc(100dvh - 225px);overflow:hidden;background:#000;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column}
-#progress{height:2px;background:#292929;overflow:hidden;margin-bottom:16px;flex:none}#progressbar{height:100%;width:0;background:#fff;transition:width .25s}
-#slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;opacity:1;transform:translateY(0);transition:opacity .48s cubic-bezier(.22,.61,.36,1),transform .48s cubic-bezier(.22,.61,.36,1)}
-#slide.changing{opacity:0;transform:translateY(18px)}
-#subtopic{font-size:clamp(23px,3.6vw,42px);line-height:1.15;font-weight:750;text-align:left;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
-#subtopic[hidden]{display:none}
-#crumb{color:rgba(255,255,255,.42);font-size:clamp(10px,1.25vw,13px);font-weight:500;margin-bottom:clamp(14px,3vh,28px);line-height:1.35}
+#progress{height:2px;background:#292929;overflow:hidden;margin-bottom:16px;flex:none}
+#progressbar{height:100%;width:0;background:#fff;transition:width .35s ease}
+#slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;opacity:1;transform:translateY(0);transition:opacity .32s ease,transform .32s ease}
+#slide.changing{opacity:0;transform:translateY(12px)}
+#crumb{color:rgba(255,255,255,.30);font-size:clamp(10px,1.2vw,13px);font-weight:500;margin-bottom:clamp(12px,2vh,24px);line-height:1.35}
 #topic{font-size:clamp(36px,6vw,76px);line-height:1.08;margin:0 auto 22px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:850;color:#fff;text-align:center;flex:none}
-#topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px;color:#fff}
+#topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px}
+#subtopic{font-size:clamp(23px,3.6vw,42px);line-height:1.15;font-weight:750;text-align:center;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
+#subtopic[hidden]{display:none}
 #history{width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}
-.history-item{color:rgba(255,255,255,.30);font-size:clamp(18px,2.8vw,30px);font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere;transition:color .3s}
-.history-item.active{color:#fff}
+.history-item{color:#fff;font-size:clamp(20px,3vw,34px);font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere}
 .history-item .arrow{display:inline-block;margin-right:clamp(12px,2vw,22px);color:#fff}
-.history-item.active .arrow{color:#fff}
-#body{font-size:clamp(21px,3vw,36px);line-height:1.25;color:#fff;max-width:1100px;width:100%;font-weight:650;text-align:left;margin:0 auto;overflow-wrap:anywhere;flex:none}
-#body p{margin:8px 0}#body ul,#body ol{padding-left:1.35em;margin:8px auto;text-align:left;width:fit-content;max-width:100%}#body li{margin:10px 0}#body strong{font-weight:800}
 #bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#777;font-size:12px;margin-top:auto;padding-top:18px}
 #empty{margin:auto;text-align:center;max-width:650px;color:#999}#empty h2{color:#fff;font-size:25px}
 #status{font-size:12px;color:#999;min-width:120px}
@@ -43,20 +40,19 @@ summary{cursor:pointer;color:#ddd}textarea{width:100%;min-height:150px;margin-to
 #playlistSelect{min-width:150px;max-width:100%}
 #savedCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
 .saved-card{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111;border:1px solid #333;border-radius:8px;padding:9px;min-width:0}
-.saved-card-name{overflow-wrap:anywhere;font-size:13px;flex:1}.saved-card-actions{display:flex;gap:5px;flex-wrap:wrap}.saved-card-actions button{font-size:12px;padding:6px 8px}#libraryStatus{margin-top:8px}
+.saved-card-name{overflow-wrap:anywhere;font-size:13px;flex:1}.saved-card-actions{display:flex;gap:5px;flex-wrap:wrap}
+.saved-card-actions button{font-size:12px;padding:6px 8px}#libraryStatus{margin-top:8px}
 #touch-prev,#touch-next{display:none}
 body.fullscreen{overflow:hidden;background:#000}
 body.fullscreen header,body.fullscreen main>.toolbar,body.fullscreen #library,body.fullscreen #sourcebox,body.fullscreen #hint{display:none!important}
 body.fullscreen main{display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0}
 body.fullscreen #presentation{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-height:none;margin:0;padding:clamp(24px,6vw,90px);z-index:9999;background:#000}
 body.fullscreen #progress{margin-bottom:clamp(12px,2.5vh,26px)}
-body.fullscreen #crumb{margin-bottom:clamp(6px,1.5vh,14px);opacity:.30}
 body.fullscreen #bottom{font-size:12px;padding-top:12px}
 body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:absolute;top:8%;bottom:8%;width:34%;z-index:5;border:0;background:transparent;border-radius:0;padding:0;touch-action:manipulation}
-body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}
-body.fullscreen #slide{pointer-events:none}
-@media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen #body{font-size:clamp(19px,4vh,30px)}}
-@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(32px,8vw,52px)}#topic.secondary{font-size:clamp(23px,5.5vw,34px)}#body{font-size:clamp(20px,4.8vw,30px)}}
+body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.fullscreen #slide{pointer-events:none}
+@media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen .history-item{font-size:clamp(19px,4vh,30px)}}
+@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(32px,8vw,52px)}#topic.secondary{font-size:clamp(23px,5.5vw,34px)}}
 </style>
 </head>
 <body>
@@ -75,7 +71,7 @@ body.fullscreen #slide{pointer-events:none}
 <section id="presentation">
 <button id="touch-prev" type="button" aria-label="Étape précédente"></button><button id="touch-next" type="button" aria-label="Étape suivante"></button>
 <div id="progress"><div id="progressbar"></div></div>
-<div id="empty"><h2>Importe ta carte mentale</h2><p>Le lecteur présente les idées progressivement. Les points précédents restent visibles dans la sous-branche active et disparaissent au changement de sous-branche.</p><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
+<div id="empty"><h2>Importe ta carte mentale</h2><p>Les titres Markdown (# à ######) définissent les niveaux de la carte.</p></div>
 <div id="slide" hidden><div id="crumb"></div><h2 id="topic"></h2><h3 id="subtopic" hidden></h3><div id="history"></div></div>
 <div id="bottom"><span id="step">0 / 0</span><span>Présentation automatique</span></div>
 </section>
@@ -135,66 +131,56 @@ function buildSteps(){
  nodes.forEach((n,i)=>{if(n.parent===null)visit(i);});
 }
 function pathFor(i){const a=[];while(i!==null){a.unshift(nodes[i].title);i=nodes[i].parent;}return a;}
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 function branchRoot(index){
- let cursor=index, candidate=index;
- while(cursor!==null){
-  if(nodes[cursor].level===2)candidate=cursor;
-  cursor=nodes[cursor].parent;
- }
+ let cursor=index,candidate=index;
+ while(cursor!==null){if(nodes[cursor].level===2)candidate=cursor;cursor=nodes[cursor].parent;}
  return candidate;
 }
-async function draw(){
+function draw(){
  if(!steps.length)return;
- const token=++drawToken;
- const item=steps[current],node=nodes[item.node],slide=$('slide');
- // Fade the old screen out fully before changing its content.
+ const token=++drawToken,item=steps[current],node=nodes[item.node],slide=$('slide');
  slide.classList.add('changing');
- await wait(480);
- if(token!==drawToken)return;
- const rootIndex=branchRoot(item.node);
- const rootNode=nodes[rootIndex];
- const isSubbranch=node.level>2;
- $('empty').hidden=true;slide.hidden=false;
- $('crumb').textContent='';
- $('topic').classList.toggle('secondary',rootNode.level>2);
- const subtopic=$('subtopic');
- if(isSubbranch){subtopic.hidden=false;subtopic.textContent=node.title;}
- else{subtopic.hidden=true;subtopic.textContent='';}
- const history=$('history');
- if(item.type==='heading'){
-  history.innerHTML='';
- }else{
-  const content=splitContent(node.lines);
-  // Afficher uniquement l'idée en cours : aucune idée précédente ne reste à l'écran.
-  const activeEntry=content[item.contentIndex];
-  history.innerHTML=activeEntry
-   ? '<div class="history-item active"><span class="arrow">▶</span>'+inline(activeEntry.text)+'</div>'
-   : '';
- }
- $('step').textContent=(current+1)+' / '+steps.length;
- $('progressbar').style.width=((current+1)/steps.length*100)+'%';
- $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
- requestAnimationFrame(()=>{slide.classList.remove('changing');fitPresentationText();});
+ setTimeout(()=>{
+  if(token!==drawToken)return;
+  const rootIndex=branchRoot(item.node),rootNode=nodes[rootIndex];
+  const isSubbranch=node.level>2;
+  $('empty').hidden=true;slide.hidden=false;
+  $('crumb').textContent='';
+  $('topic').textContent=rootNode.title;
+  $('topic').classList.toggle('secondary',rootNode.level>2);
+  const subtopic=$('subtopic');
+  if(isSubbranch){subtopic.hidden=false;subtopic.textContent=node.title;}
+  else{subtopic.hidden=true;subtopic.textContent='';}
+  const history=$('history');
+  if(item.type==='heading'){
+   history.innerHTML='';
+  }else{
+   // Une seule idée à l'écran : aucun ancien point ni ancienne branche ne reste affiché.
+   const content=splitContent(node.lines);
+   const entry=content[item.contentIndex];
+   history.innerHTML=entry?'<div class="history-item"><span class="arrow">▶</span>'+inline(entry.text)+'</div>':'';
+  }
+  $('step').textContent=(current+1)+' / '+steps.length;
+  $('progressbar').style.width=((current+1)/steps.length*100)+'%';
+  $('prev').disabled=current===0;$('next').disabled=current===steps.length-1;
+  slide.classList.remove('changing');
+  fitPresentationText();
+ },180);
 }
 function fitPresentationText(){
  const presentation=$('presentation'),topic=$('topic'),subtopic=$('subtopic'),history=$('history');
  if(!presentation||$('slide').hidden)return;
- const full=document.fullscreenElement;
- const available=presentation.clientHeight-(full?190:155);
  let title=window.innerWidth<700?48:72,sub=window.innerWidth<700?30:40,body=window.innerWidth<700?28:34;
- topic.style.fontSize=title+'px';
- subtopic.style.fontSize=sub+'px';
- const items=[...history.children];
- items.forEach(el=>el.style.fontSize=body+'px');
- const total=()=>topic.scrollHeight+(subtopic.hidden?0:subtopic.scrollHeight)+history.scrollHeight+
-   parseFloat(getComputedStyle(topic).marginBottom||0)+(subtopic.hidden?0:parseFloat(getComputedStyle(subtopic).marginBottom||0));
+ topic.style.fontSize=title+'px';subtopic.style.fontSize=sub+'px';
+ [...history.children].forEach(el=>el.style.fontSize=body+'px');
+ const available=presentation.clientHeight-(document.fullscreenElement?170:130);
+ const total=()=>topic.scrollHeight+(subtopic.hidden?0:subtopic.scrollHeight)+history.scrollHeight+parseFloat(getComputedStyle(topic).marginBottom||0);
  let guard=0;
- while(total()>available&&guard++<150){
-  if(body>17){body--;items.forEach(el=>el.style.fontSize=body+'px');}
+ while(total()>available&&guard++<120){
+  if(body>18){body--;[...history.children].forEach(el=>el.style.fontSize=body+'px');}
   if(total()>available&&sub>21){sub--;subtopic.style.fontSize=sub+'px';}
-  if(total()>available&&title>24){title--;topic.style.fontSize=title+'px';}
-  if(body<=17&&sub<=21&&title<=24)break;
+  if(total()>available&&title>25){title--;topic.style.fontSize=title+'px';}
+  if(body<=18&&sub<=21&&title<=25)break;
  }
 }
 function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
@@ -205,7 +191,7 @@ function load(){
  stop();nodes=parseMarkdown($('source').value);
  if(!nodes.length){$('status').textContent='Aucun titre Markdown détecté';return;}
  buildSteps();current=0;$('status').textContent=nodes.length+' sujets · '+steps.length+' étapes';
- $('play').disabled=false;$('next').disabled=false;$('saveCard').disabled=false;draw();
+ $('play').disabled=false;$('next').disabled=false;$('prev').disabled=false;$('saveCard').disabled=false;draw();
 }
 // Bibliothèque locale : clé et structure conservées pour retrouver les cartes déjà enregistrées.
 const LIB_KEY='lecteur_cartes_mentales_bibliotheque_v1';
