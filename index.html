@@ -156,8 +156,7 @@ async function draw(){
  const rootNode=nodes[rootIndex];
  const isSubbranch=node.level>2;
  $('empty').hidden=true;slide.hidden=false;
- $('crumb').textContent=pathFor(rootIndex).slice(0,-1).join('  ›  ')||'SUJET CENTRAL';
- $('topic').textContent=rootNode.title;
+ $('crumb').textContent='';
  $('topic').classList.toggle('secondary',rootNode.level>2);
  const subtopic=$('subtopic');
  if(isSubbranch){subtopic.hidden=false;subtopic.textContent=node.title;}
@@ -167,12 +166,11 @@ async function draw(){
   history.innerHTML='';
  }else{
   const content=splitContent(node.lines);
-  // Only retain the points belonging to the current branch/sub-branch.
-  // Previous sub-branches are cleared as soon as a new one becomes active.
-  history.innerHTML=content.slice(0,item.contentIndex+1).map((entry,i)=>{
-   const active=i===item.contentIndex;
-   return '<div class="history-item '+(active?'active':'')+'"><span class="arrow">'+(active?'▶':'')+'</span>'+inline(entry.text)+'</div>';
-  }).join('');
+  // Afficher uniquement l'idée en cours : aucune idée précédente ne reste à l'écran.
+  const activeEntry=content[item.contentIndex];
+  history.innerHTML=activeEntry
+   ? '<div class="history-item active"><span class="arrow">▶</span>'+inline(activeEntry.text)+'</div>'
+   : '';
  }
  $('step').textContent=(current+1)+' / '+steps.length;
  $('progressbar').style.width=((current+1)/steps.length*100)+'%';
