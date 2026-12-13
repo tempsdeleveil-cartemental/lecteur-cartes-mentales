@@ -22,9 +22,10 @@ main{width:min(1200px,100%);margin:0 auto;padding:12px;display:flex;flex-directi
 #slide{margin:auto 0;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:100%;flex:1 1 auto;opacity:1;transform:translateY(0);transition:opacity .32s ease,transform .32s ease}
 #slide.changing{opacity:0;transform:translateY(12px)}
 #crumb{color:rgba(255,255,255,.58);font-size:clamp(12px,1.6vw,17px);font-weight:600;margin:0 auto clamp(14px,2.5vh,28px);line-height:1.45;text-align:center;max-width:1200px;width:100%;overflow-wrap:anywhere}
-#topic{font-size:clamp(36px,6vw,76px);line-height:1.08;margin:0 auto 22px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:850;color:#fff;text-align:center;flex:none}
-#topic.secondary{font-size:clamp(25px,3.8vw,44px);line-height:1.12;font-weight:750;margin-bottom:18px}
-#subtopic{font-size:clamp(23px,3.6vw,42px);line-height:1.15;font-weight:750;text-align:center;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
+/* Le titre parent reste discret : la branche active doit dominer la diapositive. */
+#topic{font-size:clamp(28px,3.8vw,44px);line-height:1.14;margin:0 auto 20px;max-width:1200px;width:100%;overflow-wrap:anywhere;font-weight:700;color:#d8d8d8;text-align:center;flex:none}
+#topic.secondary{font-size:clamp(38px,5.2vw,60px);line-height:1.1;font-weight:850;margin-bottom:22px;color:#fff}
+#subtopic{font-size:clamp(30px,4vw,48px);line-height:1.14;font-weight:800;text-align:center;max-width:1100px;width:100%;margin:0 auto 20px;color:#fff;overflow-wrap:anywhere}
 #subtopic[hidden]{display:none}
 #history{width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}
 .history-item{color:#fff;font-size:clamp(20px,3vw,34px);font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere}
@@ -52,7 +53,7 @@ body.fullscreen #bottom{font-size:12px;padding-top:12px}
 body.fullscreen #touch-prev,body.fullscreen #touch-next{display:block;position:absolute;top:8%;bottom:8%;width:34%;z-index:5;border:0;background:transparent;border-radius:0;padding:0;touch-action:manipulation}
 body.fullscreen #touch-prev{left:0}body.fullscreen #touch-next{right:0}body.fullscreen #slide{pointer-events:none}
 @media(orientation:landscape) and (max-height:600px){body.fullscreen #presentation{padding:18px 7vw}body.fullscreen #topic{font-size:clamp(30px,6.5vh,58px)}body.fullscreen #topic.secondary{font-size:clamp(22px,4.8vh,36px)}body.fullscreen .history-item{font-size:clamp(19px,4vh,30px)}}
-@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(32px,8vw,52px)}#topic.secondary{font-size:clamp(23px,5.5vw,34px)}}
+@media(max-width:600px){header{align-items:flex-start}main{padding:8px}#presentation{min-height:440px;max-height:none;padding:18px}#bottom{padding-top:12px}.toolbar button{flex:1}#topic{font-size:clamp(25px,5.5vw,34px)}#topic.secondary{font-size:clamp(34px,8vw,48px)}#subtopic{font-size:clamp(27px,6.5vw,38px)}}
 </style>
 </head>
 <body>
@@ -170,7 +171,9 @@ function draw(){
 function fitPresentationText(){
  const presentation=$('presentation'),topic=$('topic'),subtopic=$('subtopic'),history=$('history');
  if(!presentation||$('slide').hidden)return;
- let title=window.innerWidth<700?48:72,sub=window.innerWidth<700?30:40,body=window.innerWidth<700?28:34;
+ const activeBranch=topic.classList.contains('secondary');
+ let title=activeBranch?(window.innerWidth<700?46:60):(window.innerWidth<700?32:44);
+ let sub=window.innerWidth<700?34:46,body=window.innerWidth<700?25:32;
  topic.style.fontSize=title+'px';subtopic.style.fontSize=sub+'px';
  [...history.children].forEach(el=>el.style.fontSize=body+'px');
  const available=presentation.clientHeight-(document.fullscreenElement?170:130);
@@ -178,9 +181,9 @@ function fitPresentationText(){
  let guard=0;
  while(total()>available&&guard++<120){
   if(body>18){body--;[...history.children].forEach(el=>el.style.fontSize=body+'px');}
-  if(total()>available&&sub>21){sub--;subtopic.style.fontSize=sub+'px';}
-  if(total()>available&&title>25){title--;topic.style.fontSize=title+'px';}
-  if(body<=18&&sub<=21&&title<=25)break;
+  if(total()>available&&sub>22){sub--;subtopic.style.fontSize=sub+'px';}
+  if(total()>available&&title>(activeBranch?30:24)){title--;topic.style.fontSize=title+'px';}
+  if(body<=18&&sub<=22&&title<=(activeBranch?30:24))break;
  }
 }
 function show(i){if(!steps.length)return;current=Math.max(0,Math.min(steps.length-1,i));draw();}
